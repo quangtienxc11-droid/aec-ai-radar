@@ -1,1 +1,122 @@
-[]
+[
+  {
+    "title": "Pascal Editor — Phần mềm kiến trúc 3D mã nguồn mở hỗ trợ AECO và Scan-to-BIM tích hợp MCP",
+    "original_name": "pascalorg/editor",
+    "category": "BIM_CAD",
+    "score": 10,
+    "what_it_does": "Pascal Editor là phần mềm mô hình hóa 3D mã nguồn mở chạy trực tiếp trên trình duyệt web, được thiết kế chuyên biệt cho ngành AECO (Kiến trúc, Kỹ thuật, Xây dựng, Vận hành) và quy trình Scan-to-BIM. Công cụ nhận dữ liệu đầu vào là đám mây điểm (Point Cloud) hoặc tệp CAD/BIM, cho phép người dùng mô hình hóa mặt bằng, tường, sàn, mái và nội thất một cách mượt mà nhờ công nghệ WebGPU. Điểm đột phá là tích hợp sẵn giao thức Model Context Protocol (MCP), cho phép các trợ lý AI (như Claude Code hoặc Cursor) đọc, chỉnh sửa, kiểm tra và lưu trực tiếp các cảnh 3D.",
+    "key_features": [
+      "Hỗ trợ quy trình Scan-to-BIM trực tiếp trên nền tảng web với WebGPU và React Three Fiber",
+      "Tích hợp MCP server giúp AI agent tự động thao tác và chỉnh sửa mô hình 3D",
+      "Kiến trúc local-first bảo mật dữ liệu dự án, hỗ trợ CLI và tự triển khai (self-host) qua container"
+    ],
+    "practical_use": "Cực kỳ phù hợp cho các Kỹ sư BIM, Kiến trúc sư thực hiện quy trình Scan-to-BIM và tự động hóa khâu dựng hình hiện trạng từ dữ liệu quét 3D. Giúp tiết kiệm hàng chục giờ chỉnh sửa thủ công nhờ khả năng ra lệnh cho AI sửa trực tiếp trên không gian mô hình.",
+    "difficulty": "Dùng ngay",
+    "source": "GitHub",
+    "url": "https://github.com/pascalorg/editor",
+    "demo_url": "https://editor.pascal.app",
+    "image_url": "https://raw.githubusercontent.com/pascalorg/editor/HEAD/docs/media/next-demo/exploded.gif",
+    "stars": 26144,
+    "date": "2026-12-11"
+  },
+  {
+    "title": "AutoMind-DCAD — Mô hình VLM hiểu hình học bản vẽ kỹ thuật CAD với định dạng DXF",
+    "original_name": "AutoMind-DCAD: Precise Geometric Question Answering on Engineering Drawings with DXF-Native Geometric Understanding",
+    "category": "BIM_CAD",
+    "score": 9,
+    "what_it_does": "AutoMind-DCAD giải quyết bài toán khó khăn của các mô hình VLM thông thường khi không thể trích xuất chính xác hình học từ các bản vẽ kỹ thuật CAD dạng raster (ảnh tĩnh). Công cụ này kết hợp hình ảnh bản vẽ được render với tệp định dạng gốc DXF (Drawing Exchange Format), sau đó mã hóa các thực thể CAD thành chuỗi geo token nhỏ gọn kết hợp cơ chế chú ý chéo (gated cross-attention). Hệ thống cho phép trả lời chính xác các câu hỏi liên quan đến hình học, kích thước và cấu trúc của bản vẽ kỹ thuật thay vì chỉ nhìn bề ngoài như ảnh thông thường.",
+    "key_features": [
+      "Xử lý song song bản vẽ render và dữ liệu cấu trúc gốc DXF bằng mã hóa số base-1000",
+      "Bộ giải mã và trích xuất thực thể CAD thông minh với độ chính xác hình học đạt trên 82%",
+      "Học theo chương trình 8 giai đoạn giúp hiểu sâu quan hệ không gian và kích thước kỹ thuật"
+    ],
+    "practical_use": "Ứng dụng trực tiếp trong việc kiểm tra tự động (AI Code Compliance Checking), truy vấn thông tin cấu kiện và phân tích bản vẽ shop drawing cho các kỹ sư kết cấu và tư vấn giám sát BIM.",
+    "difficulty": "Cần ComfyUI/Python",
+    "source": "arXiv",
+    "url": "https://arxiv.org/abs/2612.16158",
+    "demo_url": "https://arxiv.org/pdf/2612.16158",
+    "image_url": "https://arxiv.org/html/2612.16158v1/AutoMind-DCAD-DeepGeoCAD.png",
+    "stars": null,
+    "date": "2026-12-11"
+  },
+  {
+    "title": "MirR3R — Thuật toán tái tạo 3D thông minh xử lý phản xạ gương trong không gian nội thất",
+    "original_name": "MirR3R: Enabling Mirror Reflection Understanding in Feed-Forward 3D Reconstruction",
+    "category": "3D_PointCloud",
+    "score": 9,
+    "what_it_does": "Trong tái tạo 3D từ ảnh chụp thông thường, các mô hình AI thường nhầm lẫn bề mặt gương là một khoảng trống hoặc áp phích, dẫn đến lỗi hình học nghiêm trọng. MirR3R là phương pháp suy luận hai bước (two-pass inference) có thể tích hợp vào bất kỳ mô hình 3D feed-forward nào để nhận diện chính xác gương. Bước đầu tiên nhận diện gương như một cổng dịch chuyển để đọc không gian phản chiếu, bước thứ hai nhận diện bề mặt gương để tính toán lại điểm thực tế, giúp khôi phục chính xác không gian nội thất có gắn gương.",
+    "key_features": [
+      "Khắc phục triệt để lỗi tái tạo không gian 3D tại các khu vực có gương, kính phản xạ",
+      "Giảm lỗi độ sâu tương đối (relative depth error) từ 60-92% trên cả dữ liệu giả lập và thực tế",
+      "Thiết kế dạng cắm-và-chạy (plug-and-play), tương thích cao với các mô hình 3D sẵn có"
+    ],
+    "practical_use": "Rất hữu ích cho các Kiến trúc sư nội thất thực hiện quét không gian thực tế (Room Scanning) cho các căn hộ mẫu, cửa hàng thời trang, phòng gym có nhiều vách kính lớn hoặc gương soi mà không sợ bị sai lệch mô hình 3D.",
+    "difficulty": "Cần ComfyUI/Python",
+    "source": "arXiv",
+    "url": "https://arxiv.org/abs/2612.16139",
+    "demo_url": "https://sa011.github.io/MirR3R/",
+    "image_url": "https://arxiv.org/html/2612.16139v1/Mirror-geometry.png",
+    "stars": null,
+    "date": "2026-12-11"
+  },
+  {
+    "title": "VeriReconFormer: Tái tạo mô hình CAD tham số từ định dạng B-Rep với cấu trúc topo tường minh",
+    "original_name": "VeriReconFormer: Primitive-Feature Decoupling with Explicit Topology and Length for B-Rep to CAD Sequence Reconstruction on the VeriBRep Dataset",
+    "category": "BIM_CAD",
+    "score": 8,
+    "what_it_does": "VeriReconFormer giúp khôi phục lại chuỗi các thao tác mô hình hóa tham số (parametric CAD modeling operations) từ ranh giới biểu diễn (B-Rep) của một khối hình học. Khác với các phương pháp tự học thông thường, công cụ này đưa trực tiếp các đặc trưng hình học như khoảng cách topo, khoảng cách Euclidean, góc pháp tuyến và tính lồi của cạnh vào điểm chú ý của Transformer. Nhờ đó, mô hình sinh ra không chỉ để ngắm mà hoàn toàn có thể chỉnh sửa được thông qua các tham số kỹ thuật.",
+    "key_features": [
+      "Tách biệt rõ ràng các đặc trưng tính năng vĩ mô và vi mô của đối tượng CAD",
+      "Tích hợp các thiên vị hình học (geometric biases) trực tiếp vào điểm số chú ý của mạng Transformer",
+      "Sử dụng SeqDecoder giải mã song song các bước dựng hình với đầu ra chiều dài chuỗi được giám sát chặt chẽ"
+    ],
+    "practical_use": "Ứng dụng trong việc chuyển đổi các tệp lưới 3D (Mesh) hoặc định dạng trung gian thành các khối CAD tham số có thể chỉnh sửa kích thước trên các phần mềm như Revit, Rhino hoặc SolidWorks.",
+    "difficulty": "Cần ComfyUI/Python",
+    "source": "arXiv",
+    "url": "https://arxiv.org/abs/2612.16564",
+    "demo_url": "https://arxiv.org/pdf/2612.16564",
+    "image_url": "https://arxiv.org/html/2612.16564v1/figures/box.png",
+    "stars": null,
+    "date": "2026-12-11"
+  },
+  {
+    "title": "Splat2View — Tối ưu hóa góc nhìn thông minh dựa trên trường tiện ích cho mô hình 3D Gaussian Splatting",
+    "original_name": "Splat2View: Learning Viewpoint Utility Fields for 3D Gaussian Splatting",
+    "category": "3D_PointCloud",
+    "score": 8,
+    "what_it_does": "Splat2View mở rộng công nghệ 3D Gaussian Splatting (3DGS) bằng cách mô hình hóa tiện ích góc nhìn thành một trường liên tục (Viewpoint Utility Field - VUF). Thay vì phải render toàn bộ ảnh RGB tốn kém, công cụ này kết hợp khả năng dự đoán độ tin cậy khi render từ TraceNet và sở thích thẩm mỹ không gian từ IconNet để đánh giá góc nhìn nào là tối ưu nhất trong một không gian 3D đã được tái tạo.",
+    "key_features": [
+      "Đánh giá độ tin cậy góc nhìn và tính đại diện đối tượng mà không cần chạy lại quá trình render ảnh",
+      "Tạo ra các đường dẫn camera (camera trajectory) mượt chuẩn điện ảnh cho các mô hình 3DGS",
+      "Tiết kiệm đáng kể dung lượng bộ nhớ so với các phương pháp chọn góc nhìn dựa trên hình ảnh truyền thống"
+    ],
+    "practical_use": "Giúp các chuyên gia diễn họa kiến trúc tự động tìm ra các góc quay, góc render đẹp nhất và trực quan nhất khi trình bày mô hình 3D Gaussian Splatting cho khách hàng.",
+    "difficulty": "Cần ComfyUI/Python",
+    "source": "arXiv",
+    "url": "https://arxiv.org/abs/2612.16209",
+    "demo_url": "https://arxiv.org/pdf/2612.16209",
+    "image_url": "https://arxiv.org/html/2612.16209v1/figures/overview.png",
+    "stars": null,
+    "date": "2026-12-11"
+  },
+  {
+    "title": "EgoStage — Khung mô phẫu tương tác người và không gian 3D từ video góc nhìn thứ nhất",
+    "original_name": "EgoStage: Scene-Grounded Egocentric Video and 3D Hand Motion Generation",
+    "category": "KienTruc_Concept",
+    "score": 8,
+    "what_it_does": "EgoStage là một mô hình khuếch tán thống nhất (diffusion framework) giúp đồng thời tạo ra video góc nhìn thứ nhất (egocentric video) và chuyển động bàn tay 3D bimanual gắn liền với môi trường thực tế. Công cụ tận dụng tín hiệu chiều sâu và ngữ nghĩa từ không gian 3D đã được tái tạo để duy trì sự nhất quán về mặt không gian, mô phỏng chính xác hành vi con người di chuyển và tương tác với các đồ đạc trong phòng.",
+    "key_features": [
+      "Đảm bảo tính nhất quán không gian dưới chuyển động camera phức tạp nhờ thông tin độ sâu từ môi trường 3D",
+      "Bộ giải mã thời gian dự đoán trực tiếp quỹ đạo tay 3D từ các đặc trưng khuếch tán video",
+      "Hỗ trợ phân tích hành vi con người trong không gian nội thất qua bộ dữ liệu chuẩn EgoStage-Bench"
+    ],
+    "practical_use": "Hữu ích cho các nhà thiết kế không gian công cộng, bệnh viện, nhà xưởng hoặc nội thất thông minh để mô phỏng luồng di chuyển và hành vi thao tác của con người trong không gian (Human-Centric Design Analysis).",
+    "difficulty": "Cần ComfyUI/Python",
+    "source": "arXiv",
+    "url": "https://arxiv.org/abs/2612.15791",
+    "demo_url": "https://arxiv.org/pdf/2612.15791",
+    "image_url": "https://arxiv.org/html/2612.15791v1/Fig-data.png",
+    "stars": null,
+    "date": "2026-12-11"
+  }
+]
