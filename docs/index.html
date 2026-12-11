@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AEC-AI-Radar | Bản tin AI Kiến trúc, Nội thất &amp; BIM</title>
+  <title>AEC-AI-Radar | Bản tin AI &amp; Công nghệ BIM Kiến trúc, Xây dựng</title>
   <style>
     :root {
       --bg: #f4f5f2;
@@ -14,6 +14,8 @@
       --accent: #184e3d;
       --accent-hover: #11392c;
       --accent-light: #eaf3ef;
+      --bim-accent: #1d4ed8;
+      --bim-light: #eff6ff;
       --practical-bg: #f6faf8;
       --shadow: 0 2px 8px rgba(24, 35, 30, 0.06);
     }
@@ -30,8 +32,8 @@
 
     header {
       border-bottom: 2px solid var(--text);
-      padding-bottom: 16px;
-      margin-bottom: 22px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
@@ -46,6 +48,53 @@
       color: var(--accent);
     }
     .subtitle { color: var(--muted); font-size: 15px; margin: 4px 0 0; }
+
+    /* Thanh chuyển đổi 2 Tab lớn */
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      font-size: 15px;
+      font-weight: 700;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+    .tab-btn.active[data-tab="AI"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .tab-btn.active[data-tab="BIM"] {
+      background: #1e3a8a;
+      border-color: #1e3a8a;
+      color: #fff;
+    }
+    .tab-count {
+      font-size: 12.5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.08);
+    }
+    .tab-btn.active .tab-count {
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
+    }
 
     .controls {
       display: flex;
@@ -67,13 +116,13 @@
       background: #fff;
       color: var(--text);
     }
-    input[type="text"] { flex: 1; min-width: 240px; }
+    input[type="text"] { flex: 1; min-width: 220px; }
     input[type="text"]:focus, select:focus {
       outline: 2px solid var(--accent);
       border-color: var(--accent);
     }
     button { cursor: pointer; transition: all 0.15s ease; }
-    button.active {
+    #savedOnlyBtn.active {
       background: var(--accent);
       color: #fff;
       border-color: var(--accent);
@@ -110,7 +159,6 @@
       box-shadow: 0 6px 20px rgba(24, 35, 30, 0.1);
     }
 
-    /* Khung ảnh minh họa */
     .card-media {
       position: relative;
       width: 100%;
@@ -139,16 +187,34 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       pointer-events: none;
     }
+    .left-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
     .source-pill {
-      background: rgba(20, 26, 23, 0.82);
+      background: rgba(20, 26, 23, 0.84);
       color: #fff;
       font-size: 12px;
       font-weight: 600;
       padding: 4px 10px;
       border-radius: 20px;
       backdrop-filter: blur(4px);
+    }
+    .region-pill {
+      background: rgba(255, 255, 255, 0.92);
+      color: #111827;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+    .region-pill.vn {
+      background: #b91c1c;
+      color: #fff;
     }
     .score-pill {
       background: var(--accent);
@@ -158,6 +224,7 @@
       padding: 4px 10px;
       border-radius: 20px;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+      white-space: nowrap;
     }
     .zoom-hint {
       position: absolute;
@@ -192,6 +259,11 @@
       border-radius: 4px;
       font-weight: 700;
       border: 1px solid #c3dfd4;
+    }
+    .tag.bim {
+      background: var(--bim-light);
+      color: #1e40af;
+      border-color: #bfdbfe;
     }
     .difficulty-badge {
       background: #f3f4f6;
@@ -352,7 +424,6 @@
       color: var(--muted);
     }
 
-    /* Lightbox xem ảnh phóng to */
     .lightbox {
       display: none;
       position: fixed;
@@ -380,16 +451,34 @@
     <header>
       <div>
         <h1>AEC-AI-Radar</h1>
-        <p class="subtitle">Bản tin chuyên sâu cập nhật 08:00 sáng hàng ngày — AI cho Kiến trúc, Nội thất &amp; BIM</p>
+        <p class="subtitle">Bản tin tự động 08:00 sáng hàng ngày — AI &amp; Công nghệ BIM trong Kiến trúc, Nội thất &amp; Xây dựng</p>
       </div>
       <div id="lastUpdated" class="subtitle"></div>
     </header>
 
+    <div class="tabs-bar">
+      <button class="tab-btn active" data-tab="AI" onclick="switchTab('AI')">
+        🤖 AI Kiến trúc &amp; Diễn họa
+        <span class="tab-count" id="countAI">0</span>
+      </button>
+      <button class="tab-btn" data-tab="BIM" onclick="switchTab('BIM')">
+        🏗️ Công nghệ BIM (VN &amp; Thế giới)
+        <span class="tab-count" id="countBIM">0</span>
+      </button>
+    </div>
+
     <div class="controls">
-      <input type="text" id="searchInput" placeholder="Tìm kiếm công cụ, từ khóa (Revit, IFC, Blender, Gaussian Splatting, ComfyUI, Render...)" />
+      <input type="text" id="searchInput" placeholder="Tìm kiếm (Revit, IFC, Digital Twin, Gaussian Splatting, ComfyUI, Chuyển đổi số...)" />
+      <select id="regionFilter">
+        <option value="ALL">Tất cả khu vực</option>
+        <option value="Việt Nam">🇻🇳 Việt Nam</option>
+        <option value="Quốc tế">🌍 Quốc tế</option>
+      </select>
       <select id="categoryFilter">
         <option value="ALL">Tất cả phân loại</option>
         <option value="BIM_CAD">BIM / CAD</option>
+        <option value="BIM_ChuyenDoiSo">BIM &amp; Chuyển đổi số</option>
+        <option value="ConTech_DigitalTwin">ConTech &amp; Digital Twin</option>
         <option value="Render_NoiThat">Render &amp; Nội thất</option>
         <option value="KienTruc_Concept">Kiến trúc &amp; Concept</option>
         <option value="3D_PointCloud">3D &amp; Point Cloud</option>
@@ -405,18 +494,20 @@
     <div class="grid" id="cardsGrid"></div>
   </div>
 
-  <!-- Lightbox Modal -->
   <div class="lightbox" id="lightbox" onclick="closeLightbox()">
     <img id="lightboxImg" src="" alt="Hình minh họa phóng to" />
   </div>
 
   <script>
     let allItems = [];
+    let currentTab = "AI";
     let showSavedOnly = false;
     const STORAGE_KEY = "aec_ai_radar_saved";
 
     const CATEGORY_LABELS = {
       BIM_CAD: "BIM / CAD",
+      BIM_ChuyenDoiSo: "BIM & Chuyển đổi số",
+      ConTech_DigitalTwin: "ConTech & Digital Twin",
       Render_NoiThat: "Render & Nội thất",
       KienTruc_Concept: "Kiến trúc & Concept",
       "3D_PointCloud": "3D & Point Cloud",
@@ -431,16 +522,25 @@
         .replace(/"/g, "&quot;");
     }
 
-    // Hình minh họa kỹ thuật dự phòng theo chuyên ngành khi nguồn không có ảnh hoặc ảnh lỗi
-    function buildFallbackSvg(category, title) {
-      const label = CATEGORY_LABELS[category] || "AEC & BIM AI";
-      const shortTitle = String(title || "AEC-AI-Radar").slice(0, 46);
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tab);
+      });
+      render();
+    }
+
+    function buildFallbackSvg(category, title, tab) {
+      const label = CATEGORY_LABELS[category] || (tab === "BIM" ? "Công nghệ BIM" : "AEC & AI");
+      const shortTitle = String(title || "AEC-AI-Radar").slice(0, 48);
+      const c1 = tab === "BIM" ? "#172554" : "#143d30";
+      const c2 = tab === "BIM" ? "#1d4ed8" : "#24634f";
       const svg = `
         <svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
           <defs>
             <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#143d30"/>
-              <stop offset="100%" stop-color="#24634f"/>
+              <stop offset="0%" stop-color="${c1}"/>
+              <stop offset="100%" stop-color="${c2}"/>
             </linearGradient>
             <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
               <path d="M 36 0 L 0 0 0 36" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="1"/>
@@ -454,9 +554,9 @@
             <line x1="240" y1="175" x2="400" y2="255"/>
             <line x1="560" y1="175" x2="400" y2="255"/>
           </g>
-          <rect x="40" y="310" width="720" height="100" rx="8" fill="rgba(12,28,22,0.72)"/>
-          <text x="64" y="348" fill="#8ee3c2" font-family="Arial, sans-serif" font-size="18" font-weight="bold">${escapeHtml(label)}</text>
-          <text x="64" y="384" fill="#ffffff" font-family="Georgia, serif" font-size="24">${escapeHtml(shortTitle)}</text>
+          <rect x="40" y="310" width="720" height="100" rx="8" fill="rgba(12,18,28,0.72)"/>
+          <text x="64" y="348" fill="#93c5fd" font-family="Arial, sans-serif" font-size="18" font-weight="bold">${escapeHtml(label)}</text>
+          <text x="64" y="384" fill="#ffffff" font-family="Georgia, serif" font-size="23">${escapeHtml(shortTitle)}</text>
         </svg>`;
       return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
     }
@@ -465,6 +565,7 @@
       if (source === "GitHub") return "Mở mã nguồn GitHub ↗";
       if (source === "arXiv") return "Đọc bài báo gốc (arXiv) ↗";
       if (source === "Hugging Face") return "Xem trên Hugging Face ↗";
+      if (source) return `Đọc bài trên ${source} ↗`;
       return "Xem nguồn thông tin gốc ↗";
     }
 
@@ -519,36 +620,50 @@
       }
     }
 
+    function updateTabCounts() {
+      const aiCount = allItems.filter(i => (i.radar_tab || "AI") === "AI").length;
+      const bimCount = allItems.filter(i => i.radar_tab === "BIM").length;
+      document.getElementById("countAI").textContent = aiCount;
+      document.getElementById("countBIM").textContent = bimCount;
+    }
+
     function render() {
       const keyword = document.getElementById("searchInput").value.trim().toLowerCase();
+      const region = document.getElementById("regionFilter").value;
       const category = document.getElementById("categoryFilter").value;
       const date = document.getElementById("dateFilter").value;
       const saved = getSavedUrls();
 
-      const filtered = allItems.filter(item => {
+      const tabItems = allItems.filter(i => (i.radar_tab || "AI") === currentTab);
+
+      const filtered = tabItems.filter(item => {
+        if (region !== "ALL" && (item.region || "Quốc tế") !== region) return false;
         if (category !== "ALL" && item.category !== category) return false;
         if (date !== "ALL" && item.date !== date) return false;
         if (showSavedOnly && !saved.has(item.url)) return false;
         if (keyword) {
           const featuresText = Array.isArray(item.key_features) ? item.key_features.join(" ") : "";
-          const blob = `${item.title} ${item.original_name || ""} ${item.what_it_does} ${featuresText} ${item.practical_use} ${item.source}`.toLowerCase();
+          const blob = `${item.title} ${item.original_name || ""} ${item.what_it_does} ${featuresText} ${item.practical_use} ${item.source} ${item.region || ""}`.toLowerCase();
           if (!blob.includes(keyword)) return false;
         }
         return true;
       });
 
-      document.getElementById("stats").textContent = `Hiển thị ${filtered.length} / ${allItems.length} công cụ & nghiên cứu`;
+      const tabLabel = currentTab === "BIM" ? "Công nghệ BIM (VN & Thế giới)" : "AI Kiến trúc & Diễn họa";
+      document.getElementById("stats").textContent = `[${tabLabel}] Hiển thị ${filtered.length} / ${tabItems.length} tài nguyên`;
       const grid = document.getElementById("cardsGrid");
 
       if (filtered.length === 0) {
-        grid.innerHTML = `<div class="empty">Chưa có dữ liệu phù hợp với bộ lọc hiện tại.</div>`;
+        grid.innerHTML = `<div class="empty">Chưa có dữ liệu phù hợp với bộ lọc trong mục ${tabLabel}.</div>`;
         return;
       }
 
       grid.innerHTML = filtered.map(item => {
         const isSaved = saved.has(item.url);
         const catLabel = CATEGORY_LABELS[item.category] || item.category || "Khác";
-        const fallbackImg = buildFallbackSvg(item.category, item.title);
+        const itemRegion = item.region || "Quốc tế";
+        const isVN = itemRegion === "Việt Nam";
+        const fallbackImg = buildFallbackSvg(item.category, item.title, currentTab);
         const imgSrc = item.image_url || fallbackImg;
         const safeUrlJs = (item.url || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
         const safeImgJs = imgSrc.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
@@ -566,7 +681,7 @@
           : "";
 
         const originalNameHtml = item.original_name && item.original_name !== item.title
-          ? `<div class="original-name">Tên gốc: ${escapeHtml(item.original_name)}</div>`
+          ? `<div class="original-name">Tiêu đề gốc: ${escapeHtml(item.original_name)}</div>`
           : "";
 
         const secondaryBtnHtml = item.demo_url
@@ -584,7 +699,10 @@
                   onerror="this.onerror=null; this.src='${fallbackImg}';"
                 />
                 <div class="media-badges">
-                  <span class="source-pill">${escapeHtml(item.source || "Nguồn AI")}${starsBadge}</span>
+                  <div class="left-pills">
+                    <span class="region-pill ${isVN ? "vn" : ""}">${isVN ? "🇻🇳 Việt Nam" : "🌍 Quốc tế"}</span>
+                    <span class="source-pill">${escapeHtml(item.source || "Nguồn tin")}${starsBadge}</span>
+                  </div>
                   <span class="score-pill">Đánh giá: ${escapeHtml(item.score || "-")}/10</span>
                 </div>
                 <span class="zoom-hint">🔍 Bấm phóng to</span>
@@ -592,9 +710,9 @@
 
               <div class="card-body">
                 <div class="meta">
-                  <span class="tag">${escapeHtml(catLabel)}</span>
+                  <span class="tag ${currentTab === "BIM" ? "bim" : ""}">${escapeHtml(catLabel)}</span>
                   <span>
-                    <span class="difficulty-badge">Triển khai: ${escapeHtml(item.difficulty || "N/A")}</span>
+                    <span class="difficulty-badge">${escapeHtml(item.difficulty || "N/A")}</span>
                     &nbsp;·&nbsp; ${escapeHtml(item.date || "")}
                   </span>
                 </div>
@@ -607,7 +725,7 @@
                 ${originalNameHtml}
 
                 <div class="desc-block">
-                  <span class="section-title">Mô tả chi tiết &amp; Cơ chế hoạt động</span>
+                  <span class="section-title">Mô tả chi tiết &amp; Nội dung chính</span>
                   <div>${escapeHtml(item.what_it_does)}</div>
                 </div>
 
@@ -647,6 +765,7 @@
       try {
         const resp = await fetch("./data/archive.json?t=" + Date.now());
         allItems = await resp.json();
+        updateTabCounts();
         populateDates(allItems);
         render();
       } catch (err) {
@@ -655,6 +774,7 @@
     }
 
     document.getElementById("searchInput").addEventListener("input", render);
+    document.getElementById("regionFilter").addEventListener("change", render);
     document.getElementById("categoryFilter").addEventListener("change", render);
     document.getElementById("dateFilter").addEventListener("change", render);
     document.getElementById("savedOnlyBtn").addEventListener("click", (e) => {

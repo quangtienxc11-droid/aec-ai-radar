@@ -4,7 +4,7 @@ import os
 import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from urllib.parse import urljoin
+from urllib.parse import quote, urljoin
 import feedparser
 import requests
 from google import genai
@@ -18,7 +18,7 @@ ARCHIVE_FILE = ROOT_DIR / "docs" / "data" / "archive.json"
 VN_TZ = timezone(timedelta(hours=7))
 TODAY_STR = datetime.now(VN_TZ).strftime("%Y-%m-%d")
 
-USER_AGENT = "Mozilla/5.0 (compatible; AEC-AI-Radar/2.0; +https://github.com/quangtienxc11-droid/aec-ai-radar)"
+USER_AGENT = "Mozilla/5.0 (compatible; AEC-AI-Radar/2.1; +https://github.com/quangtienxc11-droid/aec-ai-radar)"
 
 BADGE_KEYWORDS = (
     "shields.io",
@@ -40,6 +40,21 @@ BADGE_KEYWORDS = (
 )
 
 VALID_IMG_EXTS = (".png", ".jpg", ".jpeg", ".webp", ".gif")
+
+AI_KEYWORDS = (
+    "ai", "artificial intelligence", "generative", "machine learning", "deep learning",
+    "neural", "diffusion", "comfyui", "llm", "vlm", "gpt", "gemini", "claude",
+    "gaussian splatting", "nerf", "3d", "point cloud", "render", "visualization",
+    "trí tuệ nhân tạo", "ai tạo sinh", "tự động hóa", "học máy",
+)
+
+BIM_KEYWORDS = (
+    "bim", "openbim", "ifc", "revit", "autocad", "archicad", "navisworks",
+    "tekla", "bentley", "autodesk", "digital twin", "cde", "scan-to-bim",
+    "point cloud", "contech", "construction tech", "modular", "prefab",
+    "3d printing", "robot", "mô hình thông tin công trình", "chuyển đổi số",
+    "quản lý dự án", "công nghệ xây dựng", "bản sao số",
+)
 
 
 def load_json(path: Path, default):
@@ -84,6 +99,65 @@ def is_valid_illustration_url(url: str) -> bool:
     return False
 
 
+def extract_rss_image(entry) -> str:
+    """Trích xuất ảnh đại diện từ một entry RSS (media_content, enclosure, hoặc thẻ img)."""
+    for media in getattr(entry, "media_content", []) or []:
+        url = media.get("url", "")
+        if url and not url.lower().endswith(".svg"):
+            return url
+    for media in getattr(entry, "media_thumbnail", []) or []:
+        url = media.get("url", "")
+        if url and not url.lower().endswith(".svg"):
+            return url
+    for enc in getattr(entry, "enclosures", []) or []:
+        url = enc.get("href") or enc.get("url") or ""
+        if url and ("image" in (enc.get("type") or "image") or url.lower().endswith(VALID_IMG_EXTS)):
+            return url
+
+    html_blobs = []
+    if getattr(entry, "summary", None):
+        html_blobs.append(entry.summary)
+    for c in getattr(entry, "content", []) or []:
+        if isinstance(c, dict) and c.get("value"):
+            html_blobs.append(c["value"])
+    for blob in html_blobs:
+        m = re.search(r'<img[^>]+src=["\']([^"\']+)["\']', blob, flags=re.I)
+        if m:
+            src = html.unescape(m.group(1)).strip()
+            if src.startswith("http") and not src.lower().endswith(".svg"):
+                return src
+    return ""
+
+
+def fetch_og_image(url: str) -> str:
+    """Lấy ảnh bìa og:image / twitter:image từ trang bài báo nếu RSS không có sẵn ảnh."""
+    if not url or "news.google.com" in url:
+        return ""
+    try:
+        resp = requests.get(url, headers={"User-Agent": USER_AGENT}, timeout=8)
+        if resp.status_code != 200 or "text/html" not in (resp.headers.get("Content-Type") or ""):
+            return ""
+        head_html = resp.text[:30000]
+        patterns = [
+            r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']',
+            r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image["\']',
+            r'<meta[^>]+name=["\']twitter:image["\'][^>]+content=["\']([^"\']+)["\']',
+        ]
+        for pat in patterns:
+            m = re.search(pat, head_html, flags=re.I)
+            if m:
+                img = html.unescape(m.group(1)).strip()
+                if img.startswith("//"):
+                    img = "https:" + img
+                elif img.startswith("/"):
+                    img = urljoin(resp.url, img)
+                if img.startswith("http") and not img.lower().endswith(".svg"):
+                    return img
+    except Exception:
+        pass
+    return ""
+
+
 def enrich_github_repo(full_name: str, homepage: str = "") -> tuple[str, str, str]:
     """Lấy đoạn tóm tắt README và ảnh/GIF minh họa thực tế từ GitHub repo."""
     fallback_img = f"https://opengraph.githubassets.com/1/{full_name}"
@@ -107,7 +181,6 @@ def enrich_github_repo(full_name: str, homepage: str = "") -> tuple[str, str, st
                     continue
                 if not src.startswith(("http://", "https://")):
                     src = f"https://raw.githubusercontent.com/{full_name}/HEAD/" + src.lstrip("./")
-                # Đổi link blob github sang raw để hiển thị trực tiếp
                 if "github.com/" in src and "/blob/" in src:
                     src = src.replace("github.com/", "raw.githubusercontent.com/").replace("/blob/", "/")
                 if is_valid_illustration_url(src):
@@ -129,7 +202,6 @@ def resolve_paper_image_and_links(url: str, summary: str = "", preset_thumb: str
     arxiv_id = extract_arxiv_id(url)
     pdf_or_demo = ""
 
-    # Tìm link trang dự án (github.io / project page) trong abstract nếu có
     proj_match = re.search(r"https?://[^\s)\]>\"']+", summary or "")
     if proj_match:
         candidate = proj_match.group(0).rstrip(".,;")
@@ -145,7 +217,6 @@ def resolve_paper_image_and_links(url: str, summary: str = "", preset_thumb: str
     if not arxiv_id:
         return "", pdf_or_demo
 
-    # 1. Thử lấy social thumbnail có sẵn từ Hugging Face CDN
     hf_thumb = f"https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/{arxiv_id}.png"
     try:
         r = requests.head(hf_thumb, headers={"User-Agent": USER_AGENT}, timeout=8, allow_redirects=True)
@@ -154,7 +225,6 @@ def resolve_paper_image_and_links(url: str, summary: str = "", preset_thumb: str
     except Exception:
         pass
 
-    # 2. Thử trích xuất Figure đầu tiên từ bản HTML chính thức của arXiv
     try:
         html_url = f"https://arxiv.org/html/{arxiv_id}"
         r = requests.get(html_url, headers={"User-Agent": USER_AGENT}, timeout=12)
@@ -172,7 +242,6 @@ def resolve_paper_image_and_links(url: str, summary: str = "", preset_thumb: str
                 if src.startswith("data:") or any(k in low for k in ("logo", "icon", "arxiv", "orcid", "license", ".svg")):
                     continue
                 full_img = urljoin(base_url if base_url.endswith("/") else base_url + "/", src)
-                # Kiểm tra đúng đường dẫn tương đối của arXiv HTML
                 check = requests.head(full_img, headers={"User-Agent": USER_AGENT}, timeout=6, allow_redirects=True)
                 if check.status_code != 200:
                     full_img = urljoin(base_url, src)
@@ -189,13 +258,13 @@ def fetch_github_repos() -> list[dict]:
     """Lấy repo mới/cập nhật trong 3 ngày qua liên quan đến AI cho AEC, BIM, Kiến trúc, Nội thất."""
     since_date = (datetime.now(timezone.utc) - timedelta(days=3)).strftime("%Y-%m-%d")
     queries = [
-        f"(architecture OR interior OR floorplan OR archviz) AI pushed:>{since_date}",
-        f"(Revit OR BIM OR IFC OR AutoCAD) AI pushed:>{since_date}",
-        f"(ComfyUI OR 3D-Gaussian-Splatting) (architecture OR interior) pushed:>{since_date}",
+        ("AI", f"(architecture OR interior OR floorplan OR archviz) AI pushed:>{since_date}"),
+        ("BIM", f"(Revit OR BIM OR IFC OR AutoCAD OR openBIM) pushed:>{since_date}"),
+        ("AI", f"(ComfyUI OR 3D-Gaussian-Splatting) (architecture OR interior) pushed:>{since_date}"),
     ]
 
     items = []
-    for q in queries:
+    for topic_hint, q in queries:
         try:
             resp = requests.get(
                 "https://api.github.com/search/repositories",
@@ -210,6 +279,8 @@ def fetch_github_repos() -> list[dict]:
                 lang = repo.get("language") or "N/A"
                 homepage = (repo.get("homepage") or "").strip()
                 items.append({
+                    "topic_hint": topic_hint,
+                    "region": "Quốc tế",
                     "source": "GitHub",
                     "title": repo["full_name"],
                     "url": repo["html_url"],
@@ -239,11 +310,12 @@ def fetch_arxiv_papers() -> list[dict]:
             feed = feedparser.parse(url)
             for entry in feed.entries[:45]:
                 raw_summary = strip_html_tags(entry.summary.replace("\n", " "))
-                # Bỏ tiền tố "arXiv:xxxx.xxxxx Announce Type: new Abstract:" nếu có
                 raw_summary = re.sub(r"^arXiv:\S+\s+Announce Type:\s+\S+\s+Abstract:\s*", "", raw_summary)
                 text = f"{entry.title} {raw_summary}".lower()
                 if any(kw in text for kw in keywords):
                     items.append({
+                        "topic_hint": "AI",
+                        "region": "Quốc tế",
                         "source": "arXiv",
                         "title": entry.title.replace("\n", " ").strip(),
                         "url": entry.link,
@@ -268,6 +340,8 @@ def fetch_huggingface_papers() -> list[dict]:
             paper = entry.get("paper", {})
             paper_id = paper.get("id", "")
             items.append({
+                "topic_hint": "AI",
+                "region": "Quốc tế",
                 "source": "Hugging Face",
                 "title": paper.get("title") or entry.get("title") or "",
                 "url": f"https://huggingface.co/papers/{paper_id}" if paper_id else "",
@@ -279,19 +353,107 @@ def fetch_huggingface_papers() -> list[dict]:
     return items
 
 
-def filter_and_summarize_with_gemini(raw_items: list[dict]) -> list[dict]:
-    """Dùng Gemini API lọc và viết bài phân tích chuyên sâu tối đa 7 mục giá trị nhất."""
+def fetch_aec_magazines() -> list[dict]:
+    """Lấy tin tức chuyên ngành từ các tạp chí công nghệ xây dựng & kiến trúc lớn (Quốc tế & Việt Nam)."""
+    magazine_feeds = [
+        ("AEC Magazine", "Quốc tế", "https://aecmag.com/feed/", False),
+        ("Parametric Architecture", "Quốc tế", "https://parametric-architecture.com/feed/", False),
+        ("ArchDaily", "Quốc tế", "https://www.archdaily.com/feed", True),
+        ("Dezeen", "Quốc tế", "https://www.dezeen.com/feed/", True),
+        ("Archinect", "Quốc tế", "https://archinect.com/feed/news.xml", True),
+        ("Construction Dive", "Quốc tế", "https://www.constructiondive.com/feeds/news/", True),
+        ("Tạp chí Kiến trúc", "Việt Nam", "https://www.tapchikientruc.com.vn/feed", True),
+        ("Báo Xây dựng", "Việt Nam", "https://baoxaydung.com.vn/rss/home.rss", True),
+    ]
+
+    items = []
+    for source_name, region, feed_url, require_kw in magazine_feeds:
+        try:
+            resp = requests.get(feed_url, headers={"User-Agent": USER_AGENT}, timeout=12)
+            resp.raise_for_status()
+            feed = feedparser.parse(resp.content)
+            for entry in feed.entries[:25]:
+                title = (entry.title or "").replace("\n", " ").strip()
+                raw_summary = strip_html_tags(
+                    getattr(entry, "summary", "") or getattr(entry, "description", "")
+                )
+                text_low = f"{title} {raw_summary}".lower()
+
+                is_ai = any(k in text_low for k in AI_KEYWORDS)
+                is_bim = any(k in text_low for k in BIM_KEYWORDS)
+                if require_kw and not (is_ai or is_bim):
+                    continue
+
+                topic_hint = "BIM" if (is_bim and not is_ai) else ("BIM" if source_name in ("AEC Magazine", "Construction Dive") and is_bim else "AI")
+                img_url = extract_rss_image(entry)
+                items.append({
+                    "topic_hint": topic_hint,
+                    "region": region,
+                    "source": source_name,
+                    "title": title,
+                    "url": entry.link,
+                    "image_url": img_url,
+                    "summary": raw_summary[:1500] or title,
+                })
+        except Exception as e:
+            print(f"[WARN] Tạp chí {source_name} lỗi: {e}")
+
+    return items
+
+
+def fetch_google_news_aec() -> list[dict]:
+    """Lấy tin tức mới nhất qua Google News RSS cho AI & Công nghệ BIM (Việt Nam và Quốc tế)."""
+    queries = [
+        ("BIM", "Việt Nam", '("BIM" OR "Mô hình thông tin công trình" OR "chuyển đổi số xây dựng" OR "Revit" OR "IFC") when:7d', "vi", "VN", "VN:vi"),
+        ("AI", "Việt Nam", '("AI kiến trúc" OR "AI nội thất" OR "trí tuệ nhân tạo" (kiến trúc OR xây dựng)) when:7d', "vi", "VN", "VN:vi"),
+        ("BIM", "Quốc tế", '("BIM" OR "openBIM" OR "Digital Twin" OR "Autodesk" OR "IFC") construction technology when:5d', "en-US", "US", "US:en"),
+    ]
+    items = []
+    for topic_hint, region, q, hl, gl, ceid in queries:
+        try:
+            url = f"https://news.google.com/rss/search?q={quote(q)}&hl={hl}&gl={gl}&ceid={ceid}"
+            resp = requests.get(url, headers={"User-Agent": USER_AGENT}, timeout=12)
+            resp.raise_for_status()
+            feed = feedparser.parse(resp.content)
+            for entry in feed.entries[:12]:
+                raw_title = (entry.title or "").strip()
+                publisher = "Google News"
+                if " - " in raw_title:
+                    parts = raw_title.rsplit(" - ", 1)
+                    clean_title = parts[0].strip()
+                    publisher = parts[1].strip()
+                else:
+                    clean_title = raw_title
+                raw_summary = strip_html_tags(getattr(entry, "summary", "") or clean_title)
+                items.append({
+                    "topic_hint": topic_hint,
+                    "region": region,
+                    "source": publisher,
+                    "title": clean_title,
+                    "url": entry.link,
+                    "summary": raw_summary[:1000],
+                })
+        except Exception as e:
+            print(f"[WARN] Google News lỗi ({topic_hint}/{region}): {e}")
+    return items
+
+
+def curate_tab_with_gemini(tab_name: str, raw_items: list[dict], max_items: int = 7) -> list[dict]:
+    """Dùng Gemini API lọc và viết phân tích chuyên sâu cho từng Tab (AI hoặc BIM)."""
+    if not raw_items:
+        return []
+
     api_key = os.getenv("GEMINI_API_KEY")
     if not api_key:
         raise ValueError("Thiếu biến môi trường GEMINI_API_KEY.")
 
     client = genai.Client(api_key=api_key)
 
-    # Đánh số ID để map chính xác URL, ảnh và metadata gốc, tránh LLM tự chế URL
     indexed_input = []
     for idx, it in enumerate(raw_items[:45]):
         indexed_input.append({
             "id": idx,
+            "region": it.get("region", "Quốc tế"),
             "source": it["source"],
             "title": it["title"],
             "url": it["url"],
@@ -299,31 +461,45 @@ def filter_and_summarize_with_gemini(raw_items: list[dict]) -> list[dict]:
             "readme_detail": it.get("readme_excerpt", ""),
         })
 
+    if tab_name == "AI":
+        role_desc = (
+            "Lọc tối đa {max_items} công cụ, nghiên cứu AI hoặc bài báo công nghệ ĐỘT PHÁ NHẤT phục vụ Kiến trúc, "
+            "Nội thất, Diễn họa Render, Thiết kế tạo sinh (Generative Design), Tái tạo 3D / Point Cloud / Gaussian Splatting."
+        ).format(max_items=max_items)
+        cat_choices = "BIM_CAD | Render_NoiThat | KienTruc_Concept | 3D_PointCloud | ComfyUI_Workflow"
+    else:
+        role_desc = (
+            "Lọc tối đa {max_items} bài báo, chính sách, công nghệ hoặc công cụ ĐÁNG CHÚ Ý NHẤT về BIM, openBIM/IFC, "
+            "Revit/CAD, CDE, Digital Twin, Scan-to-BIM, Chuyển đổi số ngành xây dựng tại VIỆT NAM và THẾ GIỚI. "
+            "Ưu tiên cân bằng cả tin tức Việt Nam (nếu có trong dữ liệu) lẫn tin công nghệ BIM quốc tế."
+        ).format(max_items=max_items)
+        cat_choices = "BIM_CAD | BIM_ChuyenDoiSo | ConTech_DigitalTwin | 3D_PointCloud"
+
     prompt = f"""
-Bạn là BIM Manager & Chuyên gia Nghiên cứu AI trong ngành Kiến trúc, Nội thất và Xây dựng (AEC).
-Dưới đây là danh sách các mã nguồn mở GitHub và công trình nghiên cứu AI mới thu thập ngày {TODAY_STR}:
+Bạn là BIM Manager & Chuyên gia Công nghệ Xây dựng (AEC).
+Hôm nay là ngày {TODAY_STR}. Dưới đây là danh sách các nguồn thu thập từ GitHub, arXiv, Hugging Face, Tạp chí AEC quốc tế và Báo chí Việt Nam:
 
 {json.dumps(indexed_input, ensure_ascii=False)}
 
-NHIỆM VỤ:
-1. Loại bỏ hoàn toàn các tin AI đại trà không phục vụ Kiến trúc, Nội thất, BIM/CAD, Diễn họa Render, Tái tạo không gian 3D / Point Cloud / Gaussian Splatting.
-2. Chọn tối đa 7 mục có giá trị ứng dụng thực tế cao nhất (điểm >= 7/10).
-3. Viết bản phân tích tiếng Việt THẬT RÕ RÀNG, CỤ THỂ, DỄ HIỂU cho Kiến trúc sư & Kỹ sư BIM (giữ nguyên các thuật ngữ chuyên ngành như Revit, IFC, Rhino, Blender, PBR, Point Cloud, 3D Gaussian Splatting, Mesh, ComfyUI, LoRA...).
+NHIỆM VỤ CHO TAB "{tab_name}":
+1. {role_desc}
+2. Loại bỏ hoàn toàn tin không liên quan đến Kiến trúc, Nội thất, BIM hoặc Công nghệ Xây dựng.
+3. Viết bản phân tích tiếng Việt THẬT RÕ RÀNG, CỤ THỂ, DỄ HIỂU cho Kiến trúc sư & Kỹ sư BIM (giữ nguyên các thuật ngữ chuyên ngành như BIM, openBIM, IFC, Revit, CDE, Digital Twin, PBR, Point Cloud, 3D Gaussian Splatting, ComfyUI...).
 4. Trả về một mảng JSON (JSON Array) gồm các object theo đúng cấu trúc sau:
 [
   {{
     "id": 0,
-    "title": "Tiêu đề tiếng Việt ngắn gọn, nêu bật bản chất công cụ (kèm tên riêng công cụ ở đầu)",
-    "category": "Chọn 1 trong: BIM_CAD | Render_NoiThat | KienTruc_Concept | 3D_PointCloud | ComfyUI_Workflow",
+    "title": "Tiêu đề tiếng Việt ngắn gọn, súc tích, nêu bật giá trị chính",
+    "category": "Chọn 1 trong: {cat_choices}",
     "score": 8,
-    "what_it_does": "3 đến 4 câu mô tả chi tiết và dễ hiểu: công cụ/nghiên cứu này giải quyết vấn đề gì, nhận dữ liệu đầu vào (Input) là gì, tạo ra kết quả đầu ra (Output) như thế nào, và điểm đột phá kỹ thuật của nó so với cách làm truyền thống.",
+    "what_it_does": "3 đến 4 câu mô tả chi tiết, rõ ràng: nội dung/công nghệ này là gì, giải quyết bài toán nào, cơ chế hoặc điểm mới cốt lõi ra sao.",
     "key_features": [
-      "Tính năng hoặc ưu điểm nổi bật thứ 1 (cụ thể, ngắn gọn 1 dòng)",
-      "Tính năng hoặc ưu điểm nổi bật thứ 2",
-      "Tính năng hoặc ưu điểm nổi bật thứ 3"
+      "Điểm nổi bật hoặc thông tin quan trọng thứ 1 (cụ thể, 1 dòng)",
+      "Điểm nổi bật thứ 2",
+      "Điểm nổi bật thứ 3"
     ],
-    "practical_use": "2 đến 3 câu hướng dẫn ứng dụng thực tế: áp dụng vào khâu nào trong quy trình thiết kế kiến trúc/nội thất/BIM (ví dụ: dựng hiện trạng từ ảnh chụp, kiểm tra mô hình CAD/BIM, render concept, xuất mô hình 3D sang Blender/Revit...) và đối tượng nào nên quan tâm.",
-    "difficulty": "Chọn 1 trong: Dùng ngay | Cài Plugin | Cần ComfyUI/Python"
+    "practical_use": "2 câu hướng dẫn ứng dụng hoặc góc nhìn thực tế cho Kiến trúc sư, Kỹ sư BIM, Nhà thầu hoặc Chủ đầu tư.",
+    "difficulty": "Chọn 1 trong: Tin tức / Xu hướng | Dùng ngay | Cài Plugin | Cần ComfyUI/Python"
   }}
 ]
 Nếu không có mục nào đạt yêu cầu, trả về mảng rỗng [].
@@ -343,10 +519,10 @@ Nếu không có mục nào đạt yêu cầu, trả về mảng rỗng [].
         if not isinstance(parsed, list):
             return []
     except json.JSONDecodeError as e:
-        print(f"[ERROR] Không parse được JSON từ Gemini: {e}")
+        print(f"[ERROR] Không parse được JSON từ Gemini ({tab_name}): {e}")
         return []
 
-    enriched_results = []
+    results = []
     for entry in parsed:
         idx = entry.get("id")
         if not isinstance(idx, int) or idx < 0 or idx >= len(indexed_input):
@@ -363,16 +539,20 @@ Nếu không có mục nào đạt yêu cầu, trả về mảng rỗng [].
             )
             if not demo_url:
                 demo_url = paper_extra
+        elif not image_url and raw["source"] != "GitHub":
+            image_url = fetch_og_image(raw["url"])
 
-        enriched_results.append({
+        results.append({
+            "radar_tab": tab_name,
+            "region": raw.get("region", "Quốc tế"),
             "title": entry.get("title") or raw["title"],
             "original_name": raw["title"],
-            "category": entry.get("category") or "KienTruc_Concept",
+            "category": entry.get("category") or ("BIM_ChuyenDoiSo" if tab_name == "BIM" else "KienTruc_Concept"),
             "score": entry.get("score") or 8,
             "what_it_does": entry.get("what_it_does") or "",
             "key_features": entry.get("key_features") if isinstance(entry.get("key_features"), list) else [],
             "practical_use": entry.get("practical_use") or "",
-            "difficulty": entry.get("difficulty") or "Cần ComfyUI/Python",
+            "difficulty": entry.get("difficulty") or "Tin tức / Xu hướng",
             "source": raw["source"],
             "url": raw["url"],
             "demo_url": demo_url if demo_url and demo_url != raw["url"] else "",
@@ -380,19 +560,31 @@ Nếu không có mục nào đạt yêu cầu, trả về mảng rỗng [].
             "stars": raw.get("stars"),
         })
 
-    return enriched_results
+    return results
 
 
 def main():
     seen_urls = set(load_json(SEEN_FILE, []))
     archive = load_json(ARCHIVE_FILE, [])
 
-    raw_items = fetch_github_repos() + fetch_arxiv_papers() + fetch_huggingface_papers()
+    # Bảo đảm tương thích ngược cho các tin cũ đã lưu trước khi có 2 tab
+    for old_item in archive:
+        if "radar_tab" not in old_item:
+            old_item["radar_tab"] = "AI"
+        if "region" not in old_item:
+            old_item["region"] = "Quốc tế"
 
-    # Khử trùng lặp theo URL
+    all_raw = (
+        fetch_github_repos()
+        + fetch_arxiv_papers()
+        + fetch_huggingface_papers()
+        + fetch_aec_magazines()
+        + fetch_google_news_aec()
+    )
+
     unique_new_items = []
     temp_urls = set()
-    for item in raw_items:
+    for item in all_raw:
         url = item.get("url")
         if url and url not in seen_urls and url not in temp_urls:
             temp_urls.add(url)
@@ -402,9 +594,9 @@ def main():
     if not unique_new_items:
         return
 
-    # Bổ sung nội dung README & ảnh minh họa cho các repo GitHub ứng viên (tối đa 20 repo đầu)
+    # Bổ sung README & ảnh cho repo GitHub
     gh_count = 0
-    for item in unique_new_items[:45]:
+    for item in unique_new_items:
         if item["source"] == "GitHub" and gh_count < 20:
             readme_excerpt, img_url, homepage = enrich_github_repo(item["title"], item.get("homepage", ""))
             item["readme_excerpt"] = readme_excerpt
@@ -413,8 +605,17 @@ def main():
                 item["homepage"] = homepage
             gh_count += 1
 
-    selected_items = filter_and_summarize_with_gemini(unique_new_items)
-    print(f"[INFO] Gemini chọn lọc được {len(selected_items)} mục chất lượng.")
+    ai_candidates = [it for it in unique_new_items if it.get("topic_hint") == "AI"]
+    bim_candidates = [it for it in unique_new_items if it.get("topic_hint") == "BIM"]
+
+    # Ưu tiên đưa bài Việt Nam lên đầu danh sách ứng viên BIM để đảm bảo cân bằng VN + Quốc tế
+    bim_candidates.sort(key=lambda x: 0 if x.get("region") == "Việt Nam" else 1)
+
+    selected_ai = curate_tab_with_gemini("AI", ai_candidates, max_items=6)
+    selected_bim = curate_tab_with_gemini("BIM", bim_candidates, max_items=7)
+    selected_items = selected_ai + selected_bim
+
+    print(f"[INFO] Gemini chọn lọc được {len(selected_ai)} tin AI và {len(selected_bim)} tin Công nghệ BIM.")
 
     if selected_items:
         for item in selected_items:
@@ -423,10 +624,10 @@ def main():
                 seen_urls.add(item["url"])
 
         archive = selected_items + archive
-        archive = archive[:500]
+        archive = archive[:600]
 
         save_json(ARCHIVE_FILE, archive)
-        save_json(SEEN_FILE, list(seen_urls)[-2000:])
+        save_json(SEEN_FILE, list(seen_urls)[-3000:])
         print("[INFO] Đã cập nhật docs/data/archive.json thành công.")
 
 
