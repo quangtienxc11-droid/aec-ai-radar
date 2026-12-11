@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AEC-AI-Radar | Bản tin AI Kiến trúc, Nội thất &amp; BIM</title>
+  <style>
+    :root {
+      --bg: #f7f7f5;
+      --card: #ffffff;
+      --text: #1a1a1a;
+      --muted: #555555;
+      --border: #dcdcd6;
+      --accent: #1b4d3e;
+      --accent-light: #e8f1ee;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Times New Roman", "Liberation Serif", Tinos, serif;
+      line-height: 1.55;
+    }
+    .container { max-width: 1100px; margin: 0 auto; }
+    header {
+      border-bottom: 2px solid var(--text);
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    h1 { margin: 0; font-size: 28px; letter-spacing: 0.3px; }
+    .subtitle { color: var(--muted); font-size: 16px; margin: 4px 0 0; }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+      background: var(--card);
+      padding: 14px;
+      border: 1px solid var(--border);
+    }
+    input, select, button {
+      font-family: inherit;
+      font-size: 15px;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+    }
+    input[type="text"] { flex: 1; min-width: 220px; }
+    button { cursor: pointer; }
+    button.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .stats { font-size: 15px; color: var(--muted); margin-bottom: 14px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .tag {
+      background: var(--accent-light);
+      color: var(--accent);
+      padding: 2px 8px;
+      font-weight: bold;
+      border: 1px solid #c5ddd5;
+    }
+    .card h2 {
+      margin: 6px 0 10px;
+      font-size: 19px;
+      line-height: 1.3;
+    }
+    .card h2 a { color: var(--text); text-decoration: none; }
+    .card h2 a:hover { text-decoration: underline; color: var(--accent); }
+    .section-label { font-weight: bold; }
+    .card p { margin: 6px 0; font-size: 15px; }
+    .card-footer {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+    }
+    .bookmark-btn {
+      padding: 4px 10px;
+      font-size: 13px;
+    }
+    .bookmark-btn.saved {
+      background: #fff3cd;
+      border-color: #d39e00;
+      font-weight: bold;
+    }
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px;
+      background: var(--card);
+      border: 1px dashed var(--border);
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>AEC-AI-Radar</h1>
+        <p class="subtitle">Bản tin tự động cập nhật 8:00 sáng hàng ngày — Kiến trúc, Nội thất &amp; BIM</p>
+      </div>
+      <div id="lastUpdated" class="subtitle"></div>
+    </header>
+
+    <div class="controls">
+      <input type="text" id="searchInput" placeholder="Tìm theo từ khóa (Revit, IFC, ComfyUI, Render...)" />
+      <select id="categoryFilter">
+        <option value="ALL">Tất cả phân loại</option>
+        <option value="BIM_CAD">BIM / CAD</option>
+        <option value="Render_NoiThat">Render &amp; Nội thất</option>
+        <option value="KienTruc_Concept">Kiến trúc &amp; Concept</option>
+        <option value="3D_PointCloud">3D &amp; Point Cloud</option>
+        <option value="ComfyUI_Workflow">ComfyUI &amp; Workflow</option>
+      </select>
+      <select id="dateFilter">
+        <option value="ALL">Tất cả các ngày</option>
+      </select>
+      <button id="savedOnlyBtn">★ Đã đánh dấu</button>
+    </div>
+
+    <div class="stats" id="stats">Đang tải dữ liệu...</div>
+    <div class="grid" id="cardsGrid"></div>
+  </div>
+
+  <script>
+    let allItems = [];
+    let showSavedOnly = false;
+    const STORAGE_KEY = "aec_ai_radar_saved";
+
+    function getSavedUrls() {
+      try {
+        return new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+      } catch {
+        return new Set();
+      }
+    }
+
+    function toggleSave(url) {
+      const saved = getSavedUrls();
+      if (saved.has(url)) saved.delete(url);
+      else saved.add(url);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...saved]));
+      render();
+    }
+
+    function populateDates(items) {
+      const select = document.getElementById("dateFilter");
+      const dates = [...new Set(items.map(i => i.date).filter(Boolean))].sort().reverse();
+      dates.forEach(d => {
+        const opt = document.createElement("option");
+        opt.value = d;
+        opt.textContent = d;
+        select.appendChild(opt);
+      });
+      if (dates.length > 0) {
+        document.getElementById("lastUpdated").textContent = "Cập nhật gần nhất: " + dates[0];
+      }
+    }
+
+    function render() {
+      const keyword = document.getElementById("searchInput").value.trim().toLowerCase();
+      const category = document.getElementById("categoryFilter").value;
+      const date = document.getElementById("dateFilter").value;
+      const saved = getSavedUrls();
+
+      const filtered = allItems.filter(item => {
+        if (category !== "ALL" && item.category !== category) return false;
+        if (date !== "ALL" && item.date !== date) return false;
+        if (showSavedOnly && !saved.has(item.url)) return false;
+        if (keyword) {
+          const blob = `${item.title} ${item.what_it_does} ${item.practical_use} ${item.source}`.toLowerCase();
+          if (!blob.includes(keyword)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById("stats").textContent = `Hiển thị ${filtered.length} / ${allItems.length} tài nguyên`;
+      const grid = document.getElementById("cardsGrid");
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty">Chưa có dữ liệu phù hợp với bộ lọc hiện tại.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const isSaved = saved.has(item.url);
+        return `
+          <article class="card">
+            <div>
+              <div class="meta">
+                <span class="tag">${item.category || "Khác"}</span>
+                <span>${item.date || ""} · ${item.source || ""}</span>
+              </div>
+              <h2><a href="${item.url}" target="_blank" rel="noopener noreferrer">${item.title}</a></h2>
+              <p><span class="section-label">Công dụng:</span> ${item.what_it_does}</p>
+              <p><span class="section-label">Ứng dụng:</span> ${item.practical_use}</p>
+            </div>
+            <div class="card-footer">
+              <span>Mức độ: <strong>${item.difficulty || "N/A"}</strong> (${item.score || "-"}/10)</span>
+              <button class="bookmark-btn ${isSaved ? "saved" : ""}" onclick="toggleSave('${item.url.replace(/'/g, "\\'")}')">
+                ${isSaved ? "★ Cần thử" : "☆ Đánh dấu"}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    async function init() {
+      try {
+        const resp = await fetch("./data/archive.json?t=" + Date.now());
+        allItems = await resp.json();
+        populateDates(allItems);
+        render();
+      } catch (err) {
+        document.getElementById("stats").textContent = "Không tải được archive.json.";
+      }
+    }
+
+    document.getElementById("searchInput").addEventListener("input", render);
+    document.getElementById("categoryFilter").addEventListener("change", render);
+    document.getElementById("dateFilter").addEventListener("change", render);
+    document.getElementById("savedOnlyBtn").addEventListener("click", (e) => {
+      showSavedOnly = !showSavedOnly;
+      e.target.classList.toggle("active", showSavedOnly);
+      render();
+    });
+
+    init();
+  </script>
+</body>
+</html>

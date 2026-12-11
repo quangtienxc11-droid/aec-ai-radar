@@ -1,0 +1,40 @@
+name: Daily AEC AI Briefing
+
+on:
+  schedule:
+    # 01:00 UTC = 08:00 sáng giờ Việt Nam (GMT+7)
+    - cron: "0 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-briefing:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run briefing script
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/run_briefing.py
+
+      - name: Commit and push updated archive
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add data/seen_urls.json docs/data/archive.json
+          git diff --staged --quiet || git commit -m "chore: update daily AEC AI briefing"
+          git push
