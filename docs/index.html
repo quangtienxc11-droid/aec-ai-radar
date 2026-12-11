@@ -6,123 +6,372 @@
   <title>AEC-AI-Radar | Bản tin AI Kiến trúc, Nội thất &amp; BIM</title>
   <style>
     :root {
-      --bg: #f7f7f5;
+      --bg: #f4f5f2;
       --card: #ffffff;
-      --text: #1a1a1a;
-      --muted: #555555;
-      --border: #dcdcd6;
-      --accent: #1b4d3e;
-      --accent-light: #e8f1ee;
+      --text: #181a19;
+      --muted: #5a625e;
+      --border: #d8ddd9;
+      --accent: #184e3d;
+      --accent-hover: #11392c;
+      --accent-light: #eaf3ef;
+      --practical-bg: #f6faf8;
+      --shadow: 0 2px 8px rgba(24, 35, 30, 0.06);
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 24px;
+      padding: 28px 20px 48px;
       background: var(--bg);
       color: var(--text);
-      font-family: "Times New Roman", "Liberation Serif", Tinos, serif;
-      line-height: 1.55;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.6;
     }
-    .container { max-width: 1100px; margin: 0 auto; }
+    .container { max-width: 1180px; margin: 0 auto; }
+
     header {
       border-bottom: 2px solid var(--text);
-      padding-bottom: 12px;
-      margin-bottom: 20px;
+      padding-bottom: 16px;
+      margin-bottom: 22px;
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
+      align-items: flex-end;
       flex-wrap: wrap;
       gap: 12px;
     }
-    h1 { margin: 0; font-size: 28px; letter-spacing: 0.3px; }
-    .subtitle { color: var(--muted); font-size: 16px; margin: 4px 0 0; }
+    h1 {
+      margin: 0;
+      font-size: 30px;
+      font-family: Georgia, "Times New Roman", serif;
+      letter-spacing: 0.2px;
+      color: var(--accent);
+    }
+    .subtitle { color: var(--muted); font-size: 15px; margin: 4px 0 0; }
+
     .controls {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       background: var(--card);
       padding: 14px;
       border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
     }
     input, select, button {
       font-family: inherit;
-      font-size: 15px;
-      padding: 8px 12px;
+      font-size: 14px;
+      padding: 9px 12px;
       border: 1px solid var(--border);
+      border-radius: 6px;
       background: #fff;
       color: var(--text);
     }
-    input[type="text"] { flex: 1; min-width: 220px; }
-    button { cursor: pointer; }
+    input[type="text"] { flex: 1; min-width: 240px; }
+    input[type="text"]:focus, select:focus {
+      outline: 2px solid var(--accent);
+      border-color: var(--accent);
+    }
+    button { cursor: pointer; transition: all 0.15s ease; }
     button.active {
       background: var(--accent);
       color: #fff;
       border-color: var(--accent);
     }
-    .stats { font-size: 15px; color: var(--muted); margin-bottom: 14px; }
+
+    .stats {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 16px;
+      font-weight: 500;
+    }
+
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(520px, 1fr));
+      gap: 22px;
     }
+    @media (max-width: 640px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      padding: 18px;
+      border-radius: 10px;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .card:hover {
+      box-shadow: 0 6px 20px rgba(24, 35, 30, 0.1);
+    }
+
+    /* Khung ảnh minh họa */
+    .card-media {
+      position: relative;
+      width: 100%;
+      height: 230px;
+      background: #eef1ef;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+    .card-media:hover img {
+      transform: scale(1.02);
+    }
+    .media-badges {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+    .source-pill {
+      background: rgba(20, 26, 23, 0.82);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 20px;
+      backdrop-filter: blur(4px);
+    }
+    .score-pill {
+      background: var(--accent);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 20px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+    .zoom-hint {
+      position: absolute;
+      bottom: 8px;
+      right: 10px;
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--text);
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      opacity: 0.85;
+    }
+
+    .card-body {
+      padding: 18px 20px 14px;
     }
     .meta {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 13px;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12.5px;
       color: var(--muted);
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
     .tag {
       background: var(--accent-light);
       color: var(--accent);
-      padding: 2px 8px;
-      font-weight: bold;
-      border: 1px solid #c5ddd5;
+      padding: 3px 10px;
+      border-radius: 4px;
+      font-weight: 700;
+      border: 1px solid #c3dfd4;
     }
+    .difficulty-badge {
+      background: #f3f4f6;
+      color: #374151;
+      padding: 3px 8px;
+      border-radius: 4px;
+      border: 1px solid #e5e7eb;
+      font-weight: 500;
+    }
+
     .card h2 {
-      margin: 6px 0 10px;
+      margin: 4px 0 4px;
       font-size: 19px;
-      line-height: 1.3;
+      line-height: 1.35;
     }
-    .card h2 a { color: var(--text); text-decoration: none; }
-    .card h2 a:hover { text-decoration: underline; color: var(--accent); }
-    .section-label { font-weight: bold; }
-    .card p { margin: 6px 0; font-size: 15px; }
+    .card h2 a {
+      color: var(--text);
+      text-decoration: none;
+    }
+    .card h2 a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+    .original-name {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      word-break: break-word;
+    }
+
+    .desc-block {
+      margin: 10px 0;
+      font-size: 14.5px;
+      color: #262a28;
+    }
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--accent);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .features-list {
+      margin: 6px 0 12px;
+      padding-left: 18px;
+      font-size: 14px;
+      color: #2b302d;
+    }
+    .features-list li {
+      margin-bottom: 4px;
+    }
+
+    .practical-box {
+      background: var(--practical-bg);
+      border-left: 3px solid var(--accent);
+      padding: 10px 12px;
+      border-radius: 0 6px 6px 0;
+      margin-top: 12px;
+      font-size: 14px;
+    }
+
+    .source-url-bar {
+      margin-top: 12px;
+      padding: 8px 10px;
+      background: #f8f9f8;
+      border: 1px dashed var(--border);
+      border-radius: 6px;
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow: hidden;
+    }
+    .source-url-bar a {
+      color: var(--accent);
+      text-decoration: none;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-weight: 500;
+    }
+    .source-url-bar a:hover {
+      text-decoration: underline;
+    }
+
     .card-footer {
-      margin-top: 14px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
+      padding: 12px 20px 16px;
+      border-top: 1px solid #edf0ee;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 14px;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: #fafbfa;
     }
-    .bookmark-btn {
-      padding: 4px 10px;
+    .link-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn-primary-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--accent);
+      color: #fff !important;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 6px;
+      transition: background 0.15s ease;
+    }
+    .btn-primary-link:hover {
+      background: var(--accent-hover);
+    }
+    .btn-secondary-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #fff;
+      color: var(--accent) !important;
+      border: 1px solid var(--accent);
+      text-decoration: none;
       font-size: 13px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 6px;
+    }
+    .btn-secondary-link:hover {
+      background: var(--accent-light);
+    }
+
+    .bookmark-btn {
+      padding: 6px 11px;
+      font-size: 13px;
+      border-radius: 6px;
     }
     .bookmark-btn.saved {
       background: #fff3cd;
       border-color: #d39e00;
-      font-weight: bold;
+      color: #664d03;
+      font-weight: 700;
     }
+
     .empty {
       grid-column: 1 / -1;
       text-align: center;
-      padding: 40px;
+      padding: 48px;
       background: var(--card);
       border: 1px dashed var(--border);
+      border-radius: 10px;
       color: var(--muted);
+    }
+
+    /* Lightbox xem ảnh phóng to */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 20, 18, 0.88);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 94vw;
+      max-height: 90vh;
+      object-fit: contain;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
     }
   </style>
 </head>
@@ -131,13 +380,13 @@
     <header>
       <div>
         <h1>AEC-AI-Radar</h1>
-        <p class="subtitle">Bản tin tự động cập nhật 8:00 sáng hàng ngày — Kiến trúc, Nội thất &amp; BIM</p>
+        <p class="subtitle">Bản tin chuyên sâu cập nhật 08:00 sáng hàng ngày — AI cho Kiến trúc, Nội thất &amp; BIM</p>
       </div>
       <div id="lastUpdated" class="subtitle"></div>
     </header>
 
     <div class="controls">
-      <input type="text" id="searchInput" placeholder="Tìm theo từ khóa (Revit, IFC, ComfyUI, Render...)" />
+      <input type="text" id="searchInput" placeholder="Tìm kiếm công cụ, từ khóa (Revit, IFC, Blender, Gaussian Splatting, ComfyUI, Render...)" />
       <select id="categoryFilter">
         <option value="ALL">Tất cả phân loại</option>
         <option value="BIM_CAD">BIM / CAD</option>
@@ -156,10 +405,89 @@
     <div class="grid" id="cardsGrid"></div>
   </div>
 
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightboxImg" src="" alt="Hình minh họa phóng to" />
+  </div>
+
   <script>
     let allItems = [];
     let showSavedOnly = false;
     const STORAGE_KEY = "aec_ai_radar_saved";
+
+    const CATEGORY_LABELS = {
+      BIM_CAD: "BIM / CAD",
+      Render_NoiThat: "Render & Nội thất",
+      KienTruc_Concept: "Kiến trúc & Concept",
+      "3D_PointCloud": "3D & Point Cloud",
+      ComfyUI_Workflow: "ComfyUI & Workflow"
+    };
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Hình minh họa kỹ thuật dự phòng theo chuyên ngành khi nguồn không có ảnh hoặc ảnh lỗi
+    function buildFallbackSvg(category, title) {
+      const label = CATEGORY_LABELS[category] || "AEC & BIM AI";
+      const shortTitle = String(title || "AEC-AI-Radar").slice(0, 46);
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#143d30"/>
+              <stop offset="100%" stop-color="#24634f"/>
+            </linearGradient>
+            <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+              <path d="M 36 0 L 0 0 0 36" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="800" height="450" fill="url(#g)"/>
+          <rect width="800" height="450" fill="url(#grid)"/>
+          <g stroke="rgba(255,255,255,0.25)" fill="none" stroke-width="2">
+            <polygon points="400,95 560,175 560,315 400,395 240,315 240,175"/>
+            <line x1="400" y1="95" x2="400" y2="395"/>
+            <line x1="240" y1="175" x2="400" y2="255"/>
+            <line x1="560" y1="175" x2="400" y2="255"/>
+          </g>
+          <rect x="40" y="310" width="720" height="100" rx="8" fill="rgba(12,28,22,0.72)"/>
+          <text x="64" y="348" fill="#8ee3c2" font-family="Arial, sans-serif" font-size="18" font-weight="bold">${escapeHtml(label)}</text>
+          <text x="64" y="384" fill="#ffffff" font-family="Georgia, serif" font-size="24">${escapeHtml(shortTitle)}</text>
+        </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    function getSourceActionLabel(source) {
+      if (source === "GitHub") return "Mở mã nguồn GitHub ↗";
+      if (source === "arXiv") return "Đọc bài báo gốc (arXiv) ↗";
+      if (source === "Hugging Face") return "Xem trên Hugging Face ↗";
+      return "Xem nguồn thông tin gốc ↗";
+    }
+
+    function getSecondaryActionLabel(demoUrl) {
+      if (!demoUrl) return "";
+      if (demoUrl.includes("/pdf/")) return "Tải PDF bài báo ↗";
+      return "Trang Demo / Dự án ↗";
+    }
+
+    function openLightbox(src) {
+      if (!src) return;
+      document.getElementById("lightboxImg").src = src;
+      document.getElementById("lightbox").classList.add("open");
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("open");
+      document.getElementById("lightboxImg").src = "";
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeLightbox();
+    });
 
     function getSavedUrls() {
       try {
@@ -202,13 +530,14 @@
         if (date !== "ALL" && item.date !== date) return false;
         if (showSavedOnly && !saved.has(item.url)) return false;
         if (keyword) {
-          const blob = `${item.title} ${item.what_it_does} ${item.practical_use} ${item.source}`.toLowerCase();
+          const featuresText = Array.isArray(item.key_features) ? item.key_features.join(" ") : "";
+          const blob = `${item.title} ${item.original_name || ""} ${item.what_it_does} ${featuresText} ${item.practical_use} ${item.source}`.toLowerCase();
           if (!blob.includes(keyword)) return false;
         }
         return true;
       });
 
-      document.getElementById("stats").textContent = `Hiển thị ${filtered.length} / ${allItems.length} tài nguyên`;
+      document.getElementById("stats").textContent = `Hiển thị ${filtered.length} / ${allItems.length} công cụ & nghiên cứu`;
       const grid = document.getElementById("cardsGrid");
 
       if (filtered.length === 0) {
@@ -218,21 +547,95 @@
 
       grid.innerHTML = filtered.map(item => {
         const isSaved = saved.has(item.url);
+        const catLabel = CATEGORY_LABELS[item.category] || item.category || "Khác";
+        const fallbackImg = buildFallbackSvg(item.category, item.title);
+        const imgSrc = item.image_url || fallbackImg;
+        const safeUrlJs = (item.url || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+        const safeImgJs = imgSrc.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+        const starsBadge = item.stars ? ` · ⭐ ${item.stars}` : "";
+
+        const featuresHtml = Array.isArray(item.key_features) && item.key_features.length > 0
+          ? `
+            <div class="desc-block">
+              <span class="section-title">Điểm nổi bật</span>
+              <ul class="features-list">
+                ${item.key_features.map(f => `<li>${escapeHtml(f)}</li>`).join("")}
+              </ul>
+            </div>
+          `
+          : "";
+
+        const originalNameHtml = item.original_name && item.original_name !== item.title
+          ? `<div class="original-name">Tên gốc: ${escapeHtml(item.original_name)}</div>`
+          : "";
+
+        const secondaryBtnHtml = item.demo_url
+          ? `<a class="btn-secondary-link" href="${escapeHtml(item.demo_url)}" target="_blank" rel="noopener noreferrer">${getSecondaryActionLabel(item.demo_url)}</a>`
+          : "";
+
         return `
           <article class="card">
             <div>
-              <div class="meta">
-                <span class="tag">${item.category || "Khác"}</span>
-                <span>${item.date || ""} · ${item.source || ""}</span>
+              <div class="card-media" onclick="openLightbox('${safeImgJs}')" title="Bấm để phóng to hình minh họa">
+                <img
+                  src="${escapeHtml(imgSrc)}"
+                  alt="${escapeHtml(item.title)}"
+                  loading="lazy"
+                  onerror="this.onerror=null; this.src='${fallbackImg}';"
+                />
+                <div class="media-badges">
+                  <span class="source-pill">${escapeHtml(item.source || "Nguồn AI")}${starsBadge}</span>
+                  <span class="score-pill">Đánh giá: ${escapeHtml(item.score || "-")}/10</span>
+                </div>
+                <span class="zoom-hint">🔍 Bấm phóng to</span>
               </div>
-              <h2><a href="${item.url}" target="_blank" rel="noopener noreferrer">${item.title}</a></h2>
-              <p><span class="section-label">Công dụng:</span> ${item.what_it_does}</p>
-              <p><span class="section-label">Ứng dụng:</span> ${item.practical_use}</p>
+
+              <div class="card-body">
+                <div class="meta">
+                  <span class="tag">${escapeHtml(catLabel)}</span>
+                  <span>
+                    <span class="difficulty-badge">Triển khai: ${escapeHtml(item.difficulty || "N/A")}</span>
+                    &nbsp;·&nbsp; ${escapeHtml(item.date || "")}
+                  </span>
+                </div>
+
+                <h2>
+                  <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">
+                    ${escapeHtml(item.title)}
+                  </a>
+                </h2>
+                ${originalNameHtml}
+
+                <div class="desc-block">
+                  <span class="section-title">Mô tả chi tiết &amp; Cơ chế hoạt động</span>
+                  <div>${escapeHtml(item.what_it_does)}</div>
+                </div>
+
+                ${featuresHtml}
+
+                <div class="practical-box">
+                  <span class="section-title">Ứng dụng thực tế trong Kiến trúc / Nội thất / BIM</span>
+                  <div>${escapeHtml(item.practical_use)}</div>
+                </div>
+
+                <div class="source-url-bar">
+                  <span>🔗 Nguồn gốc:</span>
+                  <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(item.url)}">
+                    ${escapeHtml(item.url)}
+                  </a>
+                </div>
+              </div>
             </div>
+
             <div class="card-footer">
-              <span>Mức độ: <strong>${item.difficulty || "N/A"}</strong> (${item.score || "-"}/10)</span>
-              <button class="bookmark-btn ${isSaved ? "saved" : ""}" onclick="toggleSave('${item.url.replace(/'/g, "\\'")}')">
-                ${isSaved ? "★ Cần thử" : "☆ Đánh dấu"}
+              <div class="link-group">
+                <a class="btn-primary-link" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">
+                  ${getSourceActionLabel(item.source)}
+                </a>
+                ${secondaryBtnHtml}
+              </div>
+              <button class="bookmark-btn ${isSaved ? "saved" : ""}" onclick="toggleSave('${safeUrlJs}')">
+                ${isSaved ? "★ Đã lưu" : "☆ Đánh dấu"}
               </button>
             </div>
           </article>
