@@ -1,1 +1,79 @@
-[]
+[
+  {
+    "title": "pascalorg/editor",
+    "category": "BIM_CAD",
+    "score": 9,
+    "what_it_does": "Phần mềm 3D kiến trúc mã nguồn mở phục vụ AECO và quy trình scan-to-BIM chạy trực tiếp trên trình duyệt. Hỗ trợ đầy đủ các giao thức MCP và CLI tương thích tốt với Agent.",
+    "practical_use": "Tích hợp trực tiếp vào quy trình số hóa hiện trạng công trình từ dữ liệu Point Cloud và tự động hóa các tác vụ mô hình hóa hình học trong BIM.",
+    "difficulty": "Cài Plugin",
+    "source": "GitHub",
+    "url": "https://github.com/pascalorg/editor",
+    "date": "2026-12-11"
+  },
+  {
+    "title": "VeriReconFormer",
+    "category": "BIM_CAD",
+    "score": 9,
+    "what_it_does": "Mô hình khôi phục mô hình CAD tham số từ biểu diễn ranh giới (B-Rep) thông qua việc tách rời các đặc trưng nguyên thủy, topo tường minh và chiều dài chuỗi. Giúp biến các tệp hình học thuần túy thành các thao tác mô hình hóa có thể chỉnh sửa được.",
+    "practical_use": "Ứng dụng trong việc dịch ngược dữ liệu CAD/BIM phức tạp từ các tệp lưới (mesh) hoặc scan 3D sang dạng tham số để kỹ sư dễ dàng tinh chỉnh trong các phần mềm thiết kế.",
+    "difficulty": "Cần ComfyUI/Python",
+    "source": "arXiv",
+    "url": "https://arxiv.org/abs/2612.16564",
+    "date": "2026-12-11"
+  },
+  {
+    "title": "3D Coding",
+    "category": "KienTruc_Concept",
+    "score": 8,
+    "what_it_does": "Định nghĩa nền tảng và phương pháp biểu diễn nội dung không gian dưới dạng chương trình thực thi (executable programs) thay vì chỉ xuất ra mesh, radiance field hoặc Gaussian splat thông thường. Giúp phần mềm tự động sinh ra hình học, diện mạo và hành vi của đối tượng.",
+    "practical_use": "Cho phép kiến trúc sư sinh các khối công trình concept và cấu trúc phức tạp thông qua code, tối ưu hóa cho việc mô phỏng, xuất bản vẽ sản xuất và chỉnh sửa thông số.",
+    "difficulty": "Cần ComfyUI/Python",
+    "source": "arXiv",
+    "url": "https://arxiv.org/abs/2612.17181",
+    "date": "2026-12-11"
+  },
+  {
+    "title": "UDH: Uncertainty-driven Depth Hypotheses for Sparse-View Gaussian Splatting",
+    "category": "3D_PointCloud",
+    "score": 8,
+    "what_it_does": "Công nghệ tái tạo hình học chính xác từ Gaussian Splatting dựa trên các giả thuyết độ sâu định hướng bởi độ bất định khi dữ liệu đầu vào thưa thớt (sparse views). Khắc phục tình trạng mất nét và đặt nhầm điểm Gaussian do thiếu góc chụp.",
+    "practical_use": "Rất hữu ích trong khảo sát hiện trạng công trình hoặc nội thất khi số lượng ảnh chụp hạn chế nhưng vẫn muốn tái tạo nhanh mô hình 3D đạt độ chi tiết cao.",
+    "difficulty": "Cần ComfyUI/Python",
+    "source": "arXiv",
+    "url": "https://arxiv.org/abs/2612.15805",
+    "date": "2026-12-11"
+  },
+  {
+    "title": "Topo-GS",
+    "category": "3D_PointCloud",
+    "score": 8,
+    "what_it_does": "Lớp biểu diễn 3D Gaussian Splatting kết hợp các Gaussian được khít theo vùng lân cận (neighborhood-fitted Gaussians) để render liên tục các cấu trúc không gian. Xử lý triệt để các khoảng trống giữa các điểm mẫu rời rạc trong không gian.",
+    "practical_use": "Nâng cao chất lượng trực quan hóa các đám mây điểm (Point Cloud) khảo sát công trình, giúp loại bỏ các khoảng hở và hiểu rõ hơn về hình học bề mặt lân cận.",
+    "difficulty": "Cần ComfyUI/Python",
+    "source": "arXiv",
+    "url": "https://arxiv.org/abs/2605.17011",
+    "date": "2026-12-11"
+  },
+  {
+    "title": "Feed-Forward Long Sequence Streaming 3D Gaussian Splatting with Token Memory Retrieval",
+    "category": "Render_NoiThat",
+    "score": 8,
+    "what_it_does": "Hệ thống Gaussian Splatting dòng dài xử lý luồng ảnh đầu vào thời gian thực, cho phép tái tạo quy mô lớn và cập nhật cảnh theo các quan sát mới. Giải quyết bài toán dư thừa Gaussian tại các vùng chồng lấp và giảm thiểu sai số tích lũy.",
+    "practical_use": "Tối ưu hóa việc walkthrough các không gian nội thất hoặc công trình lớn dạng video streaming trực tiếp với hiệu năng cao và dung lượng tối ưu.",
+    "difficulty": "Cần ComfyUI/Python",
+    "source": "Hugging Face",
+    "url": "https://huggingface.co/papers/2612.17335",
+    "date": "2026-12-11"
+  },
+  {
+    "title": "archify",
+    "category": "KienTruc_Concept",
+    "score": 8,
+    "what_it_does": "Công cụ biến bất kỳ ý tưởng, bản vẽ quy hoạch hoặc mã nguồn nào thành sơ đồ tương tác hoặc trang tài liệu tóm tắt với 10 loại biểu đồ khác nhau. Hoạt động như một Agent Skill tích hợp trực tiếp trong Cursor, Claude Code và Codex.",
+    "practical_use": "Hỗ trợ kiến trúc sư nhanh chóng tạo ra các sơ đồ tổ chức không gian, luồng giao thông công trình hoặc thuyết minh ý tưởng thiết kế trực quan ngay từ các ghi chú thô.",
+    "difficulty": "Cài Plugin",
+    "source": "GitHub",
+    "url": "https://github.com/tt-a1i/archify",
+    "date": "2026-12-11"
+  }
+]
