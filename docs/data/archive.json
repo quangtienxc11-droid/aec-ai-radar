@@ -1,5 +1,269 @@
 [
   {
+    "radar_tab": "AI",
+    "region": "Quốc tế",
+    "title": "3D Coding: Nền tảng lập trình hình khối và mã nguồn cho BIM & CAD",
+    "original_name": "3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications",
+    "category": "BIM_CAD",
+    "score": 9,
+    "what_it_does": "Bài nghiên cứu toàn diện hệ thống hóa '3D Coding', đại diện hóa không gian và nội dung động dưới dạng các chương trình thực thi (sketch, parametric CAD, procedural geometry, shader). Thay vì các tệp lưới (mesh) tĩnh thuần túy, phương pháp này chuyển đổi thiết kế thành mã lệnh có thể lập trình, chỉnh sửa thông minh và mô phỏng chính xác. Khung công tác này kết hợp tiền huấn luyện mã, fine-tuning và học tăng cường dựa trên thực thi để phục vụ trực tiếp cho các bài toán kỹ thuật phức tạp trong BIM và công nghiệp xây dựng.",
+    "key_features": [
+      "Thống nhất phân loại 3D coding từ phác thảo, CAD tham số đến vật lý và mô phỏng thế giới",
+      "Hỗ trợ tạo sinh, tái tạo, chỉnh sửa và học thư viện thông qua các tác agent lập trình đa vòng lặp",
+      "Đề xuất giao thức kiểm tra tính nhất quán và ý đồ thiết kế sau khi chỉnh sửa mã nguồn"
+    ],
+    "practical_use": "Giúp các kỹ sư BIM và nhà phát triển tự động hóa việc tạo lập các đối tượng tham số phức tạp, giảm thiểu sai sót khi chỉnh sửa mô hình và tối ưu hóa quy trình kết nối dữ liệu từ thiết kế sang thi công.",
+    "difficulty": "Cần ComfyUI/Python",
+    "source": "arXiv",
+    "url": "https://arxiv.org/abs/2612.17181",
+    "demo_url": "https://arxiv.org/pdf/2612.17181",
+    "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.17181.png",
+    "stars": null,
+    "date": "2026-12-11"
+  },
+  {
+    "radar_tab": "AI",
+    "region": "Quốc tế",
+    "title": "UDH: Giả thuyết chiều sâu dựa trên độ bất định cho Gaussian Splatting góc nhìn thưa",
+    "original_name": "UDH: Uncertainty-driven Depth Hypotheses for Sparse-View Gaussian Splatting",
+    "category": "3D_PointCloud",
+    "score": 9,
+    "what_it_does": "Công nghệ UDH giải quyết bài toán tái tạo hình học chính xác bằng Gaussian Splatting từ các góc nhìn thưa thớt (sparse views) - một thách thức lớn trong việc khảo sát hiện trạng công trình bằng ảnh chụp ít góc. Hệ thống liên tục tạo ra và lựa chọn các độ sâu mục tiêu đáng tin cậy dựa trên việc học mức độ bất định trên từng Gaussian thông qua các kết xuất camera ảo. Cơ chế này giúp tối ưu hóa hình học, loại bỏ hiện tượng nhiễu (floaters) và giúp thuật toán thoát khỏi các điểm cực tiểu cục bộ.",
+    "key_features": [
+      "Học độ bất định trên từng Gaussian từ sự không nhất quán giữa các góc nhìn ảo",
+      "Quá trình lựa chọn ngẫu nhiên có định hướng để cập nhật độ sâu pixel và chuẩn hóa pháp tuyến",
+      "Cải thiện vượt trội chất lượng tái tạo bề mặt trên các bộ dữ liệu chuẩn như Tanks and Temples"
+    ],
+    "practical_use": "Hữu ích cho các kỹ sư khảo sát và mô hình hóa 3D (Surveyor) khi cần dựng mô hình hiện trạng (As-built) từ một số lượng hạn chế các bức ảnh chụp hiện trường.",
+    "difficulty": "Cần ComfyUI/Python",
+    "source": "arXiv",
+    "url": "https://arxiv.org/abs/2612.15805",
+    "demo_url": "https://arxiv.org/pdf/2612.15805",
+    "image_url": "https://arxiv.org/html/2612.15805v1/GT_cropped.png",
+    "stars": null,
+    "date": "2026-12-11"
+  },
+  {
+    "radar_tab": "AI",
+    "region": "Quốc tế",
+    "title": "ReMemSplat: Streaming 3D Gaussian Splatting với bộ nhớ token cho chuỗi dài",
+    "original_name": "Feed-Forward Long Sequence Streaming 3D Gaussian Splatting with Token Memory Retrieval",
+    "category": "3D_PointCloud",
+    "score": 8,
+    "what_it_does": "ReMemSplat là giải pháp xử lý dòng dữ liệu ảnh liên tục để tái tạo 3D Gaussian Splatting (3DGS) cho các chuỗi dữ liệu dài và cập nhật liên tục hiện trạng công trình (continual scene updates). Bằng cách tích hợp hai loại bộ nhớ (bộ nhớ không gian 3D Gaussian và bộ nhớ token), hệ thống cho phép trích xuất thông tin từ các phân đoạn trước đó mà không cần tạo lại các Gaussian dư thừa ở các vùng chồng lấn. Điều này giúp tối ưu hóa dung lượng bộ nhớ, tăng tốc độ xử lý và ngăn chặn hiện tượng sai lệch hình học tích lũy.",
+    "key_features": [
+      "Sử dụng bộ nhớ không gian 3D Gaussian để render và tái sử dụng dữ liệu từ các vùng đã quét",
+      "Bộ tinh chỉnh token trực tuyến giúp cập nhật thông tin mới mà không làm hỏng các render cũ",
+      "Khả năng mở rộng cho các chuỗi quét video dài mà các phương pháp truyền thống dễ bị tràn bộ nhớ"
+    ],
+    "practical_use": "Rất lý tưởng cho việc xây dựng Digital Twin theo thời gian thực khi quét các công trình lớn bằng thiết bị di động hoặc UAV, giúp cập nhật tiến độ thi công một cách liền mạch.",
+    "difficulty": "Cần ComfyUI/Python",
+    "source": "Hugging Face",
+    "url": "https://huggingface.co/papers/2612.17335",
+    "demo_url": "https://arxiv.org/pdf/2612.17335",
+    "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.17335.png",
+    "stars": null,
+    "date": "2026-12-11"
+  },
+  {
+    "radar_tab": "AI",
+    "region": "Quốc tế",
+    "title": "VITRO: Tái tạo vật thể qua vật chứa khúc xạ bằng phương pháp Gaussian Ray Tracing",
+    "original_name": "VITRO: Extracting Objects Sealed in Refractive Containers with Gaussian Ray Tracing",
+    "category": "Render_NoiThat",
+    "score": 8,
+    "what_it_does": "VITRO là công nghệ dò tia Gaussian (Gaussian ray tracing) cho phép trích xuất và kết xuất chính xác các vật thể nằm bên trong các vật chứa có tính khúc xạ phức tạp (như bình thủy tinh, vật liệu trong suốt) với tốc độ lên đến 394 FPS - nhanh hơn hàng nghìn lần so với các phương pháp trước đây. Hệ thống tách biệt hoàn toàn giữa vật chứa, môi trường và vật thể bên trong, đồng thời áp dụng các mô hình tinh chỉnh để loại bỏ hiện tượng mờ nhòe, khúc xạ ánh sáng sai lệch từ ảnh chụp thực tế.",
+    "key_features": [
+      "Khả năng dò tia qua các bề mặt khúc xạ kín với tốc độ thời gian thực (394 FPS)",
+      "Sử dụng Refracted Visual Hull (RVH) và Referenced Iterative Dataset Update (Ref-IDU) để khử nhiễu",
+      "Độ chính xác hình học cao, giảm một nửa khoảng cách Chamfer so với các mô hình ngầm trước đó"
+    ],
+    "practical_use": "Ứng dụng tuyệt vời trong diễn họa kiến trúc nội thất cao cấp khi cần render các chi tiết kính cong, bể cá, vách ngăn trong suốt hoặc các vật dụng trang trí có độ khúc xạ phức tạp với độ chân thực tuyệt đối.",
+    "difficulty": "Cần ComfyUI/Python",
+    "source": "Hugging Face",
+    "url": "https://huggingface.co/papers/2612.17345",
+    "demo_url": "https://arxiv.org/pdf/2612.17345",
+    "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.17345.png",
+    "stars": null,
+    "date": "2026-12-11"
+  },
+  {
+    "radar_tab": "AI",
+    "region": "Quốc tế",
+    "title": "Imago: Mở khóa khả năng tạo sinh hình ảnh bố cục phức tạp qua Reinforcement Learning",
+    "original_name": "Unlocking Compositional Visual Generation via Reinforcement Learning",
+    "category": "KienTruc_Concept",
+    "score": 8,
+    "what_it_does": "Imago là phương pháp hậu kỳ huấn luyện bằng học tăng cường trực tuyến (online RL) giúp mở khóa khả năng tạo sinh hình ảnh tuân theo bố cục phức tạp từ văn bản cho các mô hình Text-to-Image. Công nghệ này sử dụng cơ chế chấm điểm xác suất không cần huấn luyện (ProbScore) từ các mô hình ngôn ngữ lớn thị giác nhỏ gọn kết hợp với giáo trình bố cục cảnh quan, giúp tạo ra các bản vẽ phối cảnh kiến trúc có bố cục chặt chẽ, chính xác về mặt không gian mà không làm giảm đi tính mỹ thuật.",
+    "key_features": [
+      "Ứng dụng học tăng cường trực tuyến để tối ưu hóa tính bố cục của mô hình tạo sinh",
+      "Sử dụng ProbScore từ MLLM giúp đánh giá trực quan chính xác mà không cần phần cứng quá lớn",
+      "Tối ưu hóa quy trình lấy mẫu giúp giảm chi phí tính toán nhưng vẫn giữ độ phân giải cao"
+    ],
+    "practical_use": "Hỗ trợ đắc lực cho các kiến trúc sư trong giai đoạn lên ý tưởng thiết kế (Concept Design), giúp tạo ra các phối cảnh không gian phức tạp, đúng ý đồ quy hoạch và bố trí công năng.",
+    "difficulty": "Cần ComfyUI/Python",
+    "source": "Hugging Face",
+    "url": "https://huggingface.co/papers/2612.16496",
+    "demo_url": "https://arxiv.org/pdf/2612.16496",
+    "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.16496.png",
+    "stars": null,
+    "date": "2026-12-11"
+  },
+  {
+    "radar_tab": "BIM",
+    "region": "Việt Nam",
+    "title": "Cục Quản lý Hoạt động Xây dựng triển khai hướng dẫn áp dụng BIM",
+    "original_name": "Triển khai hướng dẫn áp dụng Mô hình thông tin công trình (BIM) trong hoạt động xây dựng",
+    "category": "BIM_ChuyenDoiSo",
+    "score": 9,
+    "what_it_does": "Bộ Xây dựng và các cơ quan quản lý nhà nước chính thức triển khai các hướng dẫn chi tiết về việc áp dụng Mô hình thông tin công trình (BIM) trong hoạt động xây dựng tại Việt Nam. Động thái này nhằm chuẩn hóa quy trình lập, thẩm định và phê duyệt hồ sơ thiết kế, giúp giảm thiểu sai sót và tối ưu hóa chi phí đầu tư công lẫn tư nhân. Đây là hành lang pháp lý quan trọng để các chủ đầu tư, tư vấn thiết kế và nhà thầu bắt buộc phải đồng bộ hóa tiêu chuẩn BIM trong các dự án sắp tới.",
+    "key_features": [
+      "Chuẩn hóa quy trình áp dụng BIM từ giai đoạn thiết kế đến thi công",
+      "Tạo hành lang pháp lý rõ ràng cho các bên tham gia dự án xây dựng tại Việt Nam",
+      "Thúc đẩy minh bạch hóa dữ liệu và nâng cao chất lượng quản lý dự án công"
+    ],
+    "practical_use": "Các kỹ sư BIM và chủ đầu tư cần cập nhật ngay các thông tư, hướng dẫn mới này để điều chỉnh tiêu chuẩn lập mô hình (BEP) và quy trình giao nhận dữ liệu phù hợp với quy định pháp luật.",
+    "difficulty": "Tin tức / Xu hướng",
+    "source": "Báo Cần Thơ",
+    "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOTVpZNmhNekVYSWl1ckpnNUV3UlU0OVRBeVNWekJCQjNYTWZibDlmckhkbk1aUzgzZktka2hTRTBIeFhVTE5PRzhyVkpvNk8wLWxhWi1MaEloLUFBcXRWRmw4Q3M0MlQ4b3BMcjREYVlfYkZPbVVtaGpvZFNrT3QwX1dPaGdsemkxejJ2UWtCNl9TeXNCR3NuSXNNWjZRcVFTaFl6bkdRWnQ3WjBXYUtFSHRVNEtSc3BiSDZEQmFwTnBPdw?oc=5",
+    "demo_url": "",
+    "image_url": "",
+    "stars": null,
+    "date": "2026-12-11"
+  },
+  {
+    "radar_tab": "BIM",
+    "region": "Việt Nam",
+    "title": "FreeCAD 3D Parametric Modeler: Giải pháp mã nguồn mở cho thiết kế BIM",
+    "original_name": "BIM Land khai trương khu nghỉ dưỡng Park Hyatt đầu tiên ở Việt Nam",
+    "category": "BIM_CAD",
+    "score": 8,
+    "what_it_does": "FreeCAD tiếp tục khẳng định vị thế là phần mềm mô hình hóa tham số 3D mã nguồn mở hàng đầu, hỗ trợ đắc lực cho kiến trúc, cơ khí và xây dựng dân dụng. Với kiến trúc nhân kernel OpenCASCADE mạnh mẽ cùng khả năng mở rộng qua Python API, phần mềm cho phép người dùng tự do thiết kế hình học phức tạp và gắn thẻ dữ liệu BIM (IFC). Đây là lựa chọn tối ưu cho các cá nhân và doanh nghiệp muốn tối ưu hóa chi phí bản quyền phần mềm mà vẫn đảm bảo tính tương thích chuẩn mở.",
+    "key_features": [
+      "Mô hình hóa tham số 3D linh hoạt dựa trên lịch sử thiết kế và ràng buộc hình học",
+      "Hỗ trợ xuất nhập dữ liệu chuẩn mở IFC phục vụ quy trình openBIM",
+      "Tích hợp Python API mạnh mẽ giúp cá nhân hóa và tự động hóa tác vụ thiết kế"
+    ],
+    "practical_use": "Kiến trúc sư và kỹ sư có thể tận dụng FreeCAD làm công cụ thay thế mã nguồn mở cho các dự án nhỏ hoặc nghiên cứu giải pháp tự động hóa quy trình thiết kế thông qua Python.",
+    "difficulty": "Dùng ngay",
+    "source": "VnExpress",
+    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNWGdHT0l6eTRCUWpHa3FfNThna3Q5Z3d2R0Q1M0hRNEdXZmZTMXZyS3psZlpfcnZlcGZ5Y1hobzFWeXNaOEVBWVNUbW5yVjVxbVkyZHpBWVlaTE9zd2hOQ2hucWZDaENfSTR0RmVMeVFMLWE3N2plOFhMb0gtZ2h3eXdGUDdYd2NxSUFPZXNZWTFBZWxNSlQ5UW1XY1pqRGpCaFBZ?oc=5",
+    "demo_url": "",
+    "image_url": "",
+    "stars": null,
+    "date": "2026-12-11"
+  },
+  {
+    "radar_tab": "BIM",
+    "region": "Việt Nam",
+    "title": "OpenProject hỗ trợ quản lý dự án tích hợp tiêu chuẩn openBIM và BCF",
+    "original_name": "BIM Land khai trương Park Hyatt Phu Quoc",
+    "category": "BIM_ChuyenDoiSo",
+    "score": 8,
+    "what_it_does": "OpenProject là nền tảng quản lý dự án mã nguồn mở toàn diện, tích hợp sâu các tiêu chuẩn openBIM như định dạng BCF (BIM Collaboration Format) và tệp IFC. Công cụ này giúp kết nối đội ngũ quản lý dự án, kỹ sư và kiến trúc sư trên cùng một CDE (Môi trường dữ liệu chung) tự hoạ, cho phép theo dõi tiến độ Gantt, quản lý ngân sách và xử lý xung đột mô hình trực tuyến. Giải pháp này giúp các doanh nghiệp xây dựng tự chủ hoàn toàn về cơ sở hạ tầng dữ liệu.",
+    "key_features": [
+      "Tích hợp quản lý vấn đề mô hình BIM thông qua giao thức BCF chuẩn mở",
+      "Cung cấp tính năng lập lịch trình dự án nâng cao với biểu đồ Gantt và quản lý Agile",
+      "Hỗ trợ tự triển khai (self-hosted) giúp bảo mật toàn bộ dữ liệu nội bộ doanh nghiệp"
+    ],
+    "practical_use": "BIM Manager có thể triển khai OpenProject làm CDE mã nguồn mở để quản lý tiến độ, giao việc và theo dõi lỗi va chạm mô hình giữa các bộ môn mà không lo chi phí bản quyền theo ghế ngồi.",
+    "difficulty": "Cài Plugin",
+    "source": "Laodong.vn",
+    "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOaUhTbjVKYk15YjBGWlNsaWx6VGZaekctTDVUTFlOY2RxS1VwYVowMkV3dDRfYjlXc1U4RFozR2xFaXdjSm9oODdINXhzSW1GTXE4UW1BWkpWSnZEMFlMQ0luWTdNUHNvN19FZlpEWFFjUlVuN1pFd0FFdy1yMDdyM3FhLWlnb2FiQ3FEN2xuRDNzZWxZc2NuUm13?oc=5",
+    "demo_url": "",
+    "image_url": "",
+    "stars": null,
+    "date": "2026-12-11"
+  },
+  {
+    "radar_tab": "BIM",
+    "region": "Việt Nam",
+    "title": "IfcOpenShell & Bonsai: Bộ công cụ mã nguồn mở thay thế hệ sinh thái Revit",
+    "original_name": "BIM Land khai trương Park Hyatt Phu Quoc, bổ sung điểm nghỉ dưỡng cao cấp tại đảo Ngọc",
+    "category": "BIM_CAD",
+    "score": 9,
+    "what_it_does": "That Open Company cùng cộng đồng phát triển IfcOpenShell và Bonsai (add-on cho Blender) đang tạo ra một cuộc cách mạng trong mô hình hóa BIM trực tiếp trên nền tảng mã nguồn mở. Hệ thống này cho phép tác giả hóa trực tiếp các đối tượng IFC, xử lý hình học phức tạp và phối hợp thiết kế ngay trên giao diện trình duyệt hoặc Blender. Đây là lời giải trực diện cho bài toán phụ thuộc vào phần mềm độc quyền của các tập đoàn lớn.",
+    "key_features": [
+      "Tác giả hóa mô hình BIM gốc dưới định dạng chuẩn mở IFC hoàn toàn",
+      "Tích hợp nền tảng Blender biến phần mềm đồ họa thành công cụ thiết kế kiến trúc BIM mạnh mẽ",
+      "Hỗ trợ toàn diện các tiêu chuẩn phối hợp như BCF và IDS (Information Delivery Specification)"
+    ],
+    "practical_use": "Kỹ sư BIM và kiến trúc sư có thể nghiên cứu Bonsai để thực hiện các dự án nhỏ theo triết lý openBIM thuần túy, giảm thiểu tối đa chi phí bản quyền phần mềm độc quyền.",
+    "difficulty": "Cài Plugin",
+    "source": "Mekong ASEAN",
+    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQOG52Q25hV0xQczRCdFlMeHMyUlBkWVEtZkNFU2VXeS12eGcwNzV2V1o0bTZSeXBpN2N2VV9iODg2V2FpOENrYU5DZVI3elMzOERGTjNUMDlBU1VucnpkbWM4aV9ubEpMN1NLOEU5Y1lFTmZwZS1RYXpQVzNnSUM2ekFFRTlDbUNvbTZ1MTBFeHdJdzU1aFpCTjVRVmJxLWNXN2FpQnZxUDVLVE1EcmJhMF9IMHBwcGZqemJj?oc=5",
+    "demo_url": "",
+    "image_url": "",
+    "stars": null,
+    "date": "2026-12-11"
+  },
+  {
+    "radar_tab": "BIM",
+    "region": "Việt Nam",
+    "title": "OpenConstructionERP: Nền tảng ERP mã nguồn mở tích hợp BIM, CAD và ước tính chi phí",
+    "original_name": "BIM Land khai trương Park Hyatt Phu Quoc trước thềm APEC 2027",
+    "category": "ConTech_DigitalTwin",
+    "score": 8,
+    "what_it_does": "OpenConstructionERP là hệ thống hoạch định nguồn lực doanh nghiệp (ERP) mã nguồn mở chuyên biệt cho ngành xây dựng, tích hợp khả năng bóc tách khối lượng (Takeoff) từ file PDF, CAD và BIM (IFC). Phần mềm hỗ trợ quản lý dự án từ lập ngân sách, tiến độ 4D/5D đến đấu thầu với kho dữ liệu chi phí cho hơn 40 thị trường. Nền tảng này giúp các nhà thầu kiểm soát toàn bộ chuỗi cung ứng và tài chính dự án trên một giao diện duy nhất.",
+    "key_features": [
+      "Bóc tách khối lượng tự động trực tiếp từ bản vẽ CAD, PDF và mô hình BIM",
+      "Tích hợp quản lý tiến độ 4D và chi phí 5D trong cùng một hệ thống self-hosted",
+      "Kiến trúc dạng plugin linh hoạt cho phép tùy biến mô-đun theo quy trình doanh nghiệp"
+    ],
+    "practical_use": "Ban giám đốc và kỹ sư định giá (Quantity Surveyor) có thể áp dụng nền tảng này để tự động hóa khâu bóc khối lượng và quản lý chi phí dự án xây dựng một cách minh bạch.",
+    "difficulty": "Dùng ngay",
+    "source": "CafeLand",
+    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNTUx3TzlCc1VLdE8td0hMWDYzMG82ekZyR3k0VDZ5UnNOZEdXVHEzU3NmVWlBWHNsVzV2djZEM1o5U3NiQ1pWY2c2aEFrbVN4OGxCV2VTNWdXeXlQQW1MWHp5aTVfeW1NS1FtRVhkUzRvaEEwVzBnT19palllMERKOVNBM1NEbU5sZGpseER1Qk9qdUNPTTJmTlAzNlhNODRFSENz?oc=5",
+    "demo_url": "",
+    "image_url": "",
+    "stars": null,
+    "date": "2026-12-11"
+  },
+  {
+    "radar_tab": "BIM",
+    "region": "Việt Nam",
+    "title": "Báo cáo khảo sát toàn cầu ghi nhận sự bùng nổ nghiên cứu Bản sao số (Digital Twin) trong xây dựng",
+    "original_name": "BIM Land khai trương Park Hyatt Phu Quoc, nơi chuẩn mực quốc tế gặp gỡ bản sắc Việt",
+    "category": "ConTech_DigitalTwin",
+    "score": 8,
+    "what_it_does": "Một phân tích tổng hợp từ 741 nghiên cứu khoa học gần đây cho thấy sự bùng nổ mạnh mẽ của công nghệ Bản sao số (Digital Twin) trong ngành xây dựng và quản lý hạ tầng. Xu hướng này tập trung vào việc kết hợp dữ liệu BIM tĩnh với cảm biến IoT thời gian thực, trí tuệ nhân tạo và mô hình không gian địa lý để giám sát vòng đời công trình. Các nhà thầu và chủ đầu tư đang dịch chuyển từ việc sử dụng dữ liệu thiết kế đơn thuần sang khai thác trí tuệ nhân tạo vận hành.",
+    "key_features": [
+      "Tích hợp mô hình BIM tĩnh với dữ liệu IoT động để tạo bản sao số vận hành",
+      "Ứng dụng trí tuệ nhân tạo dự báo rủi ro cấu trúc và tối ưu hóa năng lượng công trình",
+      "Chuyển dịch từ quản lý dữ liệu kỹ thuật sang khai thác trí tuệ kỹ thuật (Engineering Intelligence)"
+    ],
+    "practical_use": "Chủ đầu tư các dự án lớn nên tham khảo xu hướng này để thiết kế khung dữ liệu BIM sẵn sàng tích hợp cho giai đoạn vận hành tòa nhà thông minh sau khi bàn giao.",
+    "difficulty": "Tin tức / Xu hướng",
+    "source": "CafeF",
+    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOS0ZfbFYzbm1yb3pWOEo3V0x1dFZyNjFVWnNubFFVQ0U2ajhjUGJTeHdUZVY3eWhPakgxNUFZNHhhNDR0dGlhbnVIMGdHekpCUktYTENDdEJsR1VfMDlZS3VQa1pndGhNYjd0TE1qYVVkN3BCZTZDb3JYUXFZd2RYZlRpcnQyMFM3X1c0WUtHWlZTdERKVldDUFhEMEVZSHRTWjFWUWdmRmZpYW5acmJOVGR5UTlZZVAycS1jNURiTQ?oc=5",
+    "demo_url": "",
+    "image_url": "",
+    "stars": null,
+    "date": "2026-12-11"
+  },
+  {
+    "radar_tab": "BIM",
+    "region": "Việt Nam",
+    "title": "Hệ sinh thái Nemetschek định hình chương mới cho BIM, AI và công nghệ đám mây",
+    "original_name": "IFC Hanoi: Điểm sáng mới của làn sóng chuyển dịch văn phòng",
+    "category": "BIM_ChuyenDoiSo",
+    "score": 8,
+    "what_it_does": "Tập đoàn Nemetschek (công ty mẹ của Graphisoft, Solibri, Allplan) đang tiến hành tích hợp các thương hiệu chủ lực thông qua nền tảng công nghệ đám mây, trí tuệ nhân tạo và chia sẻ dữ liệu chung. Chiến lược này nhằm phá vỡ các rào cản giữa các bộ môn kiến trúc, kết cấu và cơ điện, giúp tối ưu hóa luồng công việc xuyên suốt từ giai đoạn quy hoạch đô thị đến thi công chi tiết. Đây là bước đi chiến lược nhằm định hình thế hệ công cụ BIM tiếp theo trong kỷ nguyên AI.",
+    "key_features": [
+      "Liên kết các phần mềm chuyên ngành qua công nghệ đám mây và AI chung",
+      "Thúc đẩy khả năng tương tác dữ liệu liền mạch giữa Graphisoft và các giải pháp kỹ thuật khác",
+      "Tập trung giải quyết bài toán cộng tác đa bên trong các dự án quy mô lớn"
+    ],
+    "practical_use": "BIM Manager và các đơn vị tư vấn thiết kế lớn cần theo dõi sát sao lộ trình tích hợp công nghệ này để hoạch định chiến lược đầu tư phần mềm dài hạn cho doanh nghiệp.",
+    "difficulty": "Tin tức / Xu hướng",
+    "source": "Báo VietNamNet",
+    "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQNUZHMDQ1VnBhNFFtbm94azhsVWhhYTBQMnF1SEI2U1VROEwxWENlTksyOHdZaTA1SEpNY2hpMGVHck1fQUlobVRxWTVVZDd3ZUtuSlNOcXUwdWdqaVpKcTlfOTUzaWp0dmx3T19Vcl9LVmNTcU1NdUktTHNPS0ZSYW9yZFpZd00xVksxU1g2WXVTanJZekh0Zw?oc=5",
+    "demo_url": "",
+    "image_url": "",
+    "stars": null,
+    "date": "2026-12-11"
+  },
+  {
     "title": "Pascal Editor — Phần mềm kiến trúc 3D mã nguồn mở hỗ trợ AECO và Scan-to-BIM tích hợp MCP",
     "original_name": "pascalorg/editor",
     "category": "BIM_CAD",
@@ -17,7 +281,9 @@
     "demo_url": "https://editor.pascal.app",
     "image_url": "https://raw.githubusercontent.com/pascalorg/editor/HEAD/docs/media/next-demo/exploded.gif",
     "stars": 26144,
-    "date": "2026-12-11"
+    "date": "2026-12-11",
+    "radar_tab": "AI",
+    "region": "Quốc tế"
   },
   {
     "title": "AutoMind-DCAD — Mô hình VLM hiểu hình học bản vẽ kỹ thuật CAD với định dạng DXF",
@@ -37,7 +303,9 @@
     "demo_url": "https://arxiv.org/pdf/2612.16158",
     "image_url": "https://arxiv.org/html/2612.16158v1/AutoMind-DCAD-DeepGeoCAD.png",
     "stars": null,
-    "date": "2026-12-11"
+    "date": "2026-12-11",
+    "radar_tab": "AI",
+    "region": "Quốc tế"
   },
   {
     "title": "MirR3R — Thuật toán tái tạo 3D thông minh xử lý phản xạ gương trong không gian nội thất",
@@ -57,7 +325,9 @@
     "demo_url": "https://sa011.github.io/MirR3R/",
     "image_url": "https://arxiv.org/html/2612.16139v1/Mirror-geometry.png",
     "stars": null,
-    "date": "2026-12-11"
+    "date": "2026-12-11",
+    "radar_tab": "AI",
+    "region": "Quốc tế"
   },
   {
     "title": "VeriReconFormer: Tái tạo mô hình CAD tham số từ định dạng B-Rep với cấu trúc topo tường minh",
@@ -77,7 +347,9 @@
     "demo_url": "https://arxiv.org/pdf/2612.16564",
     "image_url": "https://arxiv.org/html/2612.16564v1/figures/box.png",
     "stars": null,
-    "date": "2026-12-11"
+    "date": "2026-12-11",
+    "radar_tab": "AI",
+    "region": "Quốc tế"
   },
   {
     "title": "Splat2View — Tối ưu hóa góc nhìn thông minh dựa trên trường tiện ích cho mô hình 3D Gaussian Splatting",
@@ -97,7 +369,9 @@
     "demo_url": "https://arxiv.org/pdf/2612.16209",
     "image_url": "https://arxiv.org/html/2612.16209v1/figures/overview.png",
     "stars": null,
-    "date": "2026-12-11"
+    "date": "2026-12-11",
+    "radar_tab": "AI",
+    "region": "Quốc tế"
   },
   {
     "title": "EgoStage — Khung mô phẫu tương tác người và không gian 3D từ video góc nhìn thứ nhất",
@@ -117,6 +391,8 @@
     "demo_url": "https://arxiv.org/pdf/2612.15791",
     "image_url": "https://arxiv.org/html/2612.15791v1/Fig-data.png",
     "stars": null,
-    "date": "2026-12-11"
+    "date": "2026-12-11",
+    "radar_tab": "AI",
+    "region": "Quốc tế"
   }
 ]
