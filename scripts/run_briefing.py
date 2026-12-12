@@ -2,6 +2,7 @@ import html
 import json
 import os
 import re
+import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import quote, urljoin
@@ -505,21 +506,29 @@ NHIỆM VỤ CHO TAB "{tab_name}":
 Nếu không có mục nào đạt yêu cầu, trả về mảng rỗng [].
 """
 
-    response = client.models.generate_content(
-        model="gemini-3.5-flash-lite",
-        contents=prompt,
-        config=types.GenerateContentConfig(
-            response_mime_type="application/json",
-            temperature=0.2,
-        ),
-    )
+    parsed = []
+    max_retries = 5
+    for attempt in range(1, max_retries + 1):
+        try:
+            response = client.models.generate_content(
+                model="gemini-3.5-flash-lite",
+                contents=prompt,
+                config=types.GenerateContentConfig(
+                    response_mime_type="application/json",
+                    temperature=0.2,
+                ),
+            )
+            candidate = json.loads(response.text)
+            if isinstance(candidate, list):
+                parsed = candidate
+                break
+        except Exception as e:
+            print(f"[WARN] Gemini ({tab_name}) lần {attempt}/{max_retries} gặp lỗi: {e}")
+        if attempt < max_retries:
+            print(f"[INFO] Đợi 60 giây trước khi thử lại Gemini ({tab_name})...")
+            time.sleep(60)
 
-    try:
-        parsed = json.loads(response.text)
-        if not isinstance(parsed, list):
-            return []
-    except json.JSONDecodeError as e:
-        print(f"[ERROR] Không parse được JSON từ Gemini ({tab_name}): {e}")
+    if not parsed:
         return []
 
     results = []

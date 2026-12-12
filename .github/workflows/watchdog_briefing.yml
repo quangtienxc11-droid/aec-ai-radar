@@ -1,0 +1,70 @@
+name: Watchdog Auto-Retry Briefing
+
+on:
+  schedule:
+    # Kiểm tra định kỳ mỗi 10 phút từ 08:05 đến 11:55 giờ Việt Nam (01:05 - 04:55 UTC)
+    - cron: "5,15,25,35,45,55 1-4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  ensure-daily-update:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check today's data and dispatch if missing
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          python3 - <<'EOF'
+          import json
+          import os
+          import urllib.request
+          from datetime import datetime, timedelta, timezone
+
+          vn_tz = timezone(timedelta(hours=7))
+          today_str = datetime.now(vn_tz).strftime("%Y-%m-%d")
+
+          with open("docs/data/archive.json", "r", encoding="utf-8") as f:
+              archive = json.load(f)
+
+          has_today = any(item.get("date") == today_str for item in archive)
+          if has_today:
+              print(f"[OK] Đã có bản tin ngày {today_str} trong archive.json. Không cần chạy lại.")
+              raise SystemExit(0)
+
+          print(f"[WARN] Chưa có bản tin ngày {today_str}! Đang kiểm tra hàng đợi workflow...")
+          repo = os.environ["REPO"]
+          token = os.environ["GH_TOKEN"]
+          headers = {
+              "Authorization": f"Bearer {token}",
+              "Accept": "application/vnd.github+json",
+              "User-Agent": "AEC-AI-Radar-Watchdog",
+          }
+
+          req = urllib.request.Request(
+              f"https://api.github.com/repos/{repo}/actions/workflows/daily_briefing.yml/runs?per_page=3",
+              headers=headers,
+          )
+          runs = json.loads(urllib.request.urlopen(req, timeout=15).read().decode("utf-8"))
+          active = [r for r in runs.get("workflow_runs", []) if r.get("status") in ("queued", "in_progress", "waiting")]
+          if active:
+              print("[INFO] Daily AEC AI Briefing đang chạy sẵn, không gửi thêm yêu cầu trùng.")
+              raise SystemExit(0)
+
+          dispatch_req = urllib.request.Request(
+              f"https://api.github.com/repos/{repo}/actions/workflows/daily_briefing.yml/dispatches",
+              data=json.dumps({"ref": "main"}).encode("utf-8"),
+              headers={**headers, "Content-Type": "application/json"},
+              method="POST",
+          )
+          urllib.request.urlopen(dispatch_req, timeout=15)
+          print(f"[ACTION] Đã đẩy yêu cầu cập nhật bản tin ngày {today_str} thành công!")
+          EOF

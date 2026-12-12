@@ -6,6 +6,10 @@ on:
     - cron: "17 1 * * *"
   workflow_dispatch:
 
+concurrency:
+  group: daily-aec-briefing
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
@@ -25,16 +29,26 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Run briefing script
+      - name: Run briefing script (with 60s retry on failure)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python scripts/run_briefing.py
+        run: |
+          for attempt in 1 2 3; do
+            echo "[INFO] Lần chạy $attempt/3..."
+            if python scripts/run_briefing.py; then
+              exit 0
+            fi
+            echo "[WARN] Thất bại ở lần $attempt. Đợi 60 giây rồi thử lại..."
+            sleep 60
+          done
+          exit 1
 
       - name: Commit and push updated archive
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
+          git pull --rebase origin main || true
           git add data/seen_urls.json docs/data/archive.json
           git diff --staged --quiet || git commit -m "chore: update daily AEC AI briefing"
           git push

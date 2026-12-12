@@ -606,8 +606,16 @@
       render();
     }
 
+    function getTodayVN() {
+      const now = new Date();
+      const vnTime = new Date(now.getTime() + 7 * 60 * 60 * 1000);
+      return vnTime.toISOString().slice(0, 10);
+    }
+
     function populateDates(items) {
       const select = document.getElementById("dateFilter");
+      const currentVal = select.value || "ALL";
+      select.innerHTML = '<option value="ALL">Tất cả các ngày</option>';
       const dates = [...new Set(items.map(i => i.date).filter(Boolean))].sort().reverse();
       dates.forEach(d => {
         const opt = document.createElement("option");
@@ -615,9 +623,17 @@
         opt.textContent = d;
         select.appendChild(opt);
       });
-      if (dates.length > 0) {
-        document.getElementById("lastUpdated").textContent = "Cập nhật gần nhất: " + dates[0];
+      if ([...select.options].some(o => o.value === currentVal)) {
+        select.value = currentVal;
       }
+      const todayVN = getTodayVN();
+      const hasToday = dates.includes(todayVN);
+      if (dates.length > 0) {
+        document.getElementById("lastUpdated").textContent = hasToday
+          ? `Đã cập nhật hôm nay (${todayVN})`
+          : `Cập nhật gần nhất: ${dates[0]} · Đang chờ bản tin ${todayVN} (tự kiểm tra mỗi 60s)`;
+      }
+      return hasToday;
     }
 
     function updateTabCounts() {
@@ -761,15 +777,29 @@
       }).join("");
     }
 
-    async function init() {
+    let autoRefreshTimer = null;
+
+    async function loadArchive() {
       try {
         const resp = await fetch("./data/archive.json?t=" + Date.now());
-        allItems = await resp.json();
+        const freshItems = await resp.json();
+        const prevLen = allItems.length;
+        allItems = freshItems;
         updateTabCounts();
-        populateDates(allItems);
-        render();
+        const hasToday = populateDates(allItems);
+        if (prevLen !== allItems.length || prevLen === 0) {
+          render();
+        }
+        if (hasToday && autoRefreshTimer) {
+          clearInterval(autoRefreshTimer);
+          autoRefreshTimer = null;
+        } else if (!hasToday && !autoRefreshTimer) {
+          autoRefreshTimer = setInterval(loadArchive, 60000);
+        }
       } catch (err) {
-        document.getElementById("stats").textContent = "Không tải được archive.json.";
+        if (allItems.length === 0) {
+          document.getElementById("stats").textContent = "Không tải được archive.json.";
+        }
       }
     }
 
@@ -783,7 +813,7 @@
       render();
     });
 
-    init();
+    loadArchive();
   </script>
 </body>
 </html>
