@@ -2,8 +2,8 @@ name: Daily AEC AI Briefing
 
 on:
   schedule:
-    # 01:00 UTC = 08:00 sáng giờ Việt Nam (GMT+7)
-    - cron: "0 1 * * *"
+    # 01:17 UTC = 08:17 sáng giờ Việt Nam (GMT+7), dùng phút lẻ để tránh nghẽn hàng đợi GitHub lúc :00
+    - cron: "17 1 * * *"
   workflow_dispatch:
 
 permissions:
