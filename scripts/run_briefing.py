@@ -255,9 +255,29 @@ def resolve_paper_image_and_links(url: str, summary: str = "", preset_thumb: str
     return "", pdf_or_demo
 
 
+def normalize_url(url: str) -> str:
+    """Chuẩn hóa URL (bỏ utm/tracking params và dấu / cuối) để chống trùng lặp chính xác."""
+    if not url:
+        return ""
+    clean = url.strip().rstrip("/")
+    clean = re.sub(r"[?&](utm_[^=]+|oc)=[^&]*", "", clean)
+    return clean.rstrip("?&")
+
+
+def normalize_title_key(title: str) -> str:
+    """Chuẩn hóa tiêu đề/tên công cụ để phát hiện bài trùng nội dung dù khác nguồn hoặc khác URL."""
+    if not title:
+        return ""
+    low = title.lower().strip()
+    # Lấy phần tên chính trước dấu phân cách dài nếu là tên paper/tool (vd: "Topo-GS: ...")
+    head = re.split(r"\s*[—–:]\s*", low, maxsplit=1)[0].strip()
+    target = head if len(head) >= 6 else low
+    return re.sub(r"[^a-z0-9àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]+", "", target)
+
+
 def fetch_github_repos() -> list[dict]:
-    """Lấy repo mới/cập nhật trong 3 ngày qua liên quan đến AI cho AEC, BIM, Kiến trúc, Nội thất."""
-    since_date = (datetime.now(timezone.utc) - timedelta(days=3)).strftime("%Y-%m-%d")
+    """Lấy repo nổi bật trong 30 ngày qua liên quan đến AI cho AEC, BIM, Kiến trúc, Nội thất."""
+    since_date = (datetime.now(timezone.utc) - timedelta(days=30)).strftime("%Y-%m-%d")
     queries = [
         ("AI", f"(architecture OR interior OR floorplan OR archviz) AI pushed:>{since_date}"),
         ("BIM", f"(Revit OR BIM OR IFC OR AutoCAD OR openBIM) pushed:>{since_date}"),
@@ -269,7 +289,7 @@ def fetch_github_repos() -> list[dict]:
         try:
             resp = requests.get(
                 "https://api.github.com/search/repositories",
-                params={"q": q, "sort": "stars", "order": "desc", "per_page": 10},
+                params={"q": q, "sort": "stars", "order": "desc", "per_page": 15},
                 headers=github_headers(),
                 timeout=15,
             )
@@ -403,11 +423,11 @@ def fetch_aec_magazines() -> list[dict]:
 
 
 def fetch_google_news_aec() -> list[dict]:
-    """Lấy tin tức mới nhất qua Google News RSS cho AI & Công nghệ BIM (Việt Nam và Quốc tế)."""
+    """Lấy tin tức nổi bật trong 30 ngày qua trên Google News RSS cho AI & Công nghệ BIM (Việt Nam và Quốc tế)."""
     queries = [
-        ("BIM", "Việt Nam", '("BIM" OR "Mô hình thông tin công trình" OR "chuyển đổi số xây dựng" OR "Revit" OR "IFC") when:7d', "vi", "VN", "VN:vi"),
-        ("AI", "Việt Nam", '("AI kiến trúc" OR "AI nội thất" OR "trí tuệ nhân tạo" (kiến trúc OR xây dựng)) when:7d', "vi", "VN", "VN:vi"),
-        ("BIM", "Quốc tế", '("BIM" OR "openBIM" OR "Digital Twin" OR "Autodesk" OR "IFC") construction technology when:5d', "en-US", "US", "US:en"),
+        ("BIM", "Việt Nam", '("BIM" OR "Mô hình thông tin công trình" OR "chuyển đổi số xây dựng" OR "Revit" OR "IFC") when:30d', "vi", "VN", "VN:vi"),
+        ("AI", "Việt Nam", '("AI kiến trúc" OR "AI nội thất" OR "trí tuệ nhân tạo" (kiến trúc OR xây dựng)) when:30d', "vi", "VN", "VN:vi"),
+        ("BIM", "Quốc tế", '("BIM" OR "openBIM" OR "Digital Twin" OR "Autodesk" OR "IFC") construction technology when:30d', "en-US", "US", "US:en"),
     ]
     items = []
     for topic_hint, region, q, hl, gl, ceid in queries:
@@ -573,15 +593,22 @@ Nếu không có mục nào đạt yêu cầu, trả về mảng rỗng [].
 
 
 def main():
-    seen_urls = set(load_json(SEEN_FILE, []))
+    seen_urls = set(normalize_url(u) for u in load_json(SEEN_FILE, []) if u)
     archive = load_json(ARCHIVE_FILE, [])
 
-    # Bảo đảm tương thích ngược cho các tin cũ đã lưu trước khi có 2 tab
+    seen_title_keys = set()
+    # Bảo đảm tương thích ngược và gom toàn bộ khóa tiêu đề đã đăng để chống trùng lặp tuyệt đối
     for old_item in archive:
         if "radar_tab" not in old_item:
             old_item["radar_tab"] = "AI"
         if "region" not in old_item:
             old_item["region"] = "Quốc tế"
+        if old_item.get("url"):
+            seen_urls.add(normalize_url(old_item["url"]))
+        for t_field in (old_item.get("original_name"), old_item.get("title")):
+            t_key = normalize_title_key(t_field or "")
+            if t_key:
+                seen_title_keys.add(t_key)
 
     all_raw = (
         fetch_github_repos()
@@ -593,13 +620,20 @@ def main():
 
     unique_new_items = []
     temp_urls = set()
+    temp_titles = set()
     for item in all_raw:
-        url = item.get("url")
-        if url and url not in seen_urls and url not in temp_urls:
-            temp_urls.add(url)
-            unique_new_items.append(item)
+        norm_u = normalize_url(item.get("url", ""))
+        t_key = normalize_title_key(item.get("title", ""))
+        if not norm_u or norm_u in seen_urls or norm_u in temp_urls:
+            continue
+        if t_key and (t_key in seen_title_keys or t_key in temp_titles):
+            continue
+        temp_urls.add(norm_u)
+        if t_key:
+            temp_titles.add(t_key)
+        unique_new_items.append(item)
 
-    print(f"[INFO] Thu thập được {len(unique_new_items)} mục mới chưa xử lý.")
+    print(f"[INFO] Thu thập được {len(unique_new_items)} mục mới chưa từng xuất hiện (trong phạm vi 30 ngày).")
     if not unique_new_items:
         return
 
@@ -622,21 +656,35 @@ def main():
 
     selected_ai = curate_tab_with_gemini("AI", ai_candidates, max_items=6)
     selected_bim = curate_tab_with_gemini("BIM", bim_candidates, max_items=7)
-    selected_items = selected_ai + selected_bim
+    raw_selected = selected_ai + selected_bim
 
-    print(f"[INFO] Gemini chọn lọc được {len(selected_ai)} tin AI và {len(selected_bim)} tin Công nghệ BIM.")
+    # Lọc trùng lặp lần cuối sau khi Gemini chuẩn hóa tiêu đề
+    selected_items = []
+    for item in raw_selected:
+        norm_u = normalize_url(item.get("url", ""))
+        t_key_orig = normalize_title_key(item.get("original_name", ""))
+        t_key_vi = normalize_title_key(item.get("title", ""))
+        if norm_u in seen_urls:
+            continue
+        if (t_key_orig and t_key_orig in seen_title_keys) or (t_key_vi and t_key_vi in seen_title_keys):
+            continue
+        item["date"] = TODAY_STR
+        if norm_u:
+            seen_urls.add(norm_u)
+        if t_key_orig:
+            seen_title_keys.add(t_key_orig)
+        if t_key_vi:
+            seen_title_keys.add(t_key_vi)
+        selected_items.append(item)
+
+    print(f"[INFO] Chọn lọc được {len(selected_items)} mục chất lượng & không trùng lặp.")
 
     if selected_items:
-        for item in selected_items:
-            item["date"] = TODAY_STR
-            if item.get("url"):
-                seen_urls.add(item["url"])
-
         archive = selected_items + archive
         archive = archive[:600]
 
         save_json(ARCHIVE_FILE, archive)
-        save_json(SEEN_FILE, list(seen_urls)[-3000:])
+        save_json(SEEN_FILE, list(seen_urls)[-5000:])
         print("[INFO] Đã cập nhật docs/data/archive.json thành công.")
 
 
