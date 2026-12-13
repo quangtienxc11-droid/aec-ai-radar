@@ -2,9 +2,10 @@ name: Watchdog Auto-Retry Briefing
 
 on:
   schedule:
-    # Kiểm tra từ 06:47 sáng đến 10:47 sáng giờ Việt Nam (23:47 UTC và 00:17-03:47 UTC)
-    - cron: "47 23 * * *"
-    - cron: "17,47 0-3 * * *"
+    # Kiểm tra từ 03:47 sáng đến 09:47 sáng giờ Việt Nam (20:47 UTC, 21:17-23:47 UTC, 00:17-02:47 UTC)
+    - cron: "47 20 * * *"
+    - cron: "17,47 21-23 * * *"
+    - cron: "17,47 0-2 * * *"
   workflow_dispatch:
 
 permissions:
