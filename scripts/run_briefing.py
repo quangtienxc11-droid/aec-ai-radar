@@ -43,10 +43,18 @@ BADGE_KEYWORDS = (
 VALID_IMG_EXTS = (".png", ".jpg", ".jpeg", ".webp", ".gif")
 
 AI_KEYWORDS = (
-    "ai", "artificial intelligence", "generative", "machine learning", "deep learning",
-    "neural", "diffusion", "comfyui", "llm", "vlm", "gpt", "gemini", "claude",
-    "gaussian splatting", "nerf", "3d", "point cloud", "render", "visualization",
-    "trí tuệ nhân tạo", "ai tạo sinh", "tự động hóa", "học máy",
+    "ai", "artificial intelligence", "generative", "comfyui", "llm", "vlm",
+    "mcp", "agent", "skill", "plugin", "addon", "workflow", "diffusion",
+    "archviz", "interior", "floorplan", "floor plan", "blender", "sketchup",
+    "rhino", "grasshopper", "render", "visualization", "fit-out", "fitout",
+    "fit-out", "fitout", "smart building", "smart home", "prefab", "modular",
+    "3d print", "new material", "innovation", "contractor",
+    "lighting design", "interior lighting", "acoustic", "cnc", "woodworking",
+    "millwork", "green material", "sustainable material",
+    "trí tuệ nhân tạo", "ai tạo sinh", "tự động hóa", "diễn họa", "nội thất",
+    "kiến trúc", "thi công", "vật liệu mới", "vật liệu xanh", "xu hướng thiết kế",
+    "nhà thông minh", "ánh sáng nội thất", "chiếu sáng", "gỗ công nghiệp",
+    "âm học", "tiêu âm", "cách âm", "nhà thầu fit-out",
 )
 
 BIM_KEYWORDS = (
@@ -55,6 +63,15 @@ BIM_KEYWORDS = (
     "point cloud", "contech", "construction tech", "modular", "prefab",
     "3d printing", "robot", "mô hình thông tin công trình", "chuyển đổi số",
     "quản lý dự án", "công nghệ xây dựng", "bản sao số",
+)
+
+# Từ khóa loại trừ nhiễu (kiến trúc phần mềm IT & tin tài chính/bất động sản trùng tên BIM/IFC)
+NOISE_BLACKLIST = (
+    "software architecture", "system architecture", "microservices",
+    "clean architecture", "hexagonal architecture", "cloud architecture",
+    "kubernetes", "docker compose", "c4 model", "backend architecture",
+    "bim group", "bim land", "ironman", "park hyatt", "ifc hanoi",
+    "pgbank", "tổ chức tài chính quốc tế", "chứng khoán", "lãi suất",
 )
 
 
@@ -275,13 +292,34 @@ def normalize_title_key(title: str) -> str:
     return re.sub(r"[^a-z0-9àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]+", "", target)
 
 
+def is_noisy_item(title: str, summary: str = "") -> bool:
+    """Loại bỏ tin nhiễu: kiến trúc phần mềm IT hoặc tin tài chính/BĐS trùng tên BIM/IFC."""
+    text = f"{title} {summary}".lower()
+    return any(bad in text for bad in NOISE_BLACKLIST)
+
+
+def has_practical_product_or_code(text: str) -> bool:
+    """Kiểm tra bài báo có đề cập sản phẩm, mã nguồn, demo hoặc công cụ thực tế không."""
+    low = text.lower()
+    practical_signals = (
+        "github.com", "huggingface.co/spaces", "project page", "demo",
+        "open-source", "open source", "source code", "code available",
+        "plugin", "addon", "add-on", "tool", "application", "app",
+        "software", "workflow", "comfyui", "blender", "revit", "autocad",
+        "sketchup", "rhino", "grasshopper", "product", "interactive",
+    )
+    return any(sig in low for sig in practical_signals)
+
+
 def fetch_github_repos() -> list[dict]:
-    """Lấy repo nổi bật trong 30 ngày qua liên quan đến AI cho AEC, BIM, Kiến trúc, Nội thất."""
+    """Lấy repo, plugin, skill, ứng dụng nổi bật trong 30 ngày qua cho Kiến trúc, Nội thất, Xây dựng & BIM."""
     since_date = (datetime.now(timezone.utc) - timedelta(days=30)).strftime("%Y-%m-%d")
     queries = [
-        ("AI", f"(architecture OR interior OR floorplan OR archviz) AI pushed:>{since_date}"),
-        ("BIM", f"(Revit OR BIM OR IFC OR AutoCAD OR openBIM) pushed:>{since_date}"),
-        ("AI", f"(ComfyUI OR 3D-Gaussian-Splatting) (architecture OR interior) pushed:>{since_date}"),
+        ("AI", f'(interior OR floorplan OR "floor plan" OR archviz OR "architectural design") (AI OR ComfyUI OR Blender OR SketchUp OR Rhino OR app) pushed:>{since_date}'),
+        ("AI", f'(Blender OR SketchUp OR Rhino OR Grasshopper OR AutoCAD OR 3dsMax) (AI OR plugin OR addon OR MCP OR agent OR render) pushed:>{since_date}'),
+        ("AI", f'(MCP OR skill OR agent OR workflow OR claude OR cursor) (CAD OR BIM OR Revit OR Blender OR AutoCAD OR architecture OR construction OR floorplan) pushed:>{since_date}'),
+        ("AI", f'(construction OR "quantity takeoff" OR BOQ OR blueprint OR "engineering drawing") (AI OR LLM OR OCR OR agent OR app) pushed:>{since_date}'),
+        ("BIM", f"(Revit OR BIM OR IFC OR openBIM OR pyRevit OR IfcOpenShell OR FreeCAD) pushed:>{since_date}"),
     ]
 
     items = []
@@ -297,6 +335,8 @@ def fetch_github_repos() -> list[dict]:
             for repo in resp.json().get("items", []):
                 topics = ", ".join(repo.get("topics") or [])
                 desc = repo.get("description") or "Không có mô tả ngắn"
+                if is_noisy_item(f"{repo['full_name']} {topics}", desc):
+                    continue
                 lang = repo.get("language") or "N/A"
                 homepage = (repo.get("homepage") or "").strip()
                 items.append({
@@ -314,31 +354,73 @@ def fetch_github_repos() -> list[dict]:
     return items
 
 
+def fetch_huggingface_spaces() -> list[dict]:
+    """Lấy các ứng dụng / demo AI chạy thử được ngay trên Hugging Face Spaces về Kiến trúc, Nội thất, 3D phòng, CAD."""
+    space_queries = ["interior", "architecture", "floorplan", "room", "archviz", "cad", "furniture"]
+    items = []
+    seen_ids = set()
+    for kw in space_queries:
+        try:
+            resp = requests.get(
+                "https://huggingface.co/api/spaces",
+                params={"search": kw, "sort": "likes", "direction": "-1", "limit": 8},
+                headers={"User-Agent": USER_AGENT},
+                timeout=12,
+            )
+            resp.raise_for_status()
+            for sp in resp.json():
+                sp_id = sp.get("id", "")
+                if not sp_id or sp_id in seen_ids:
+                    continue
+                card = sp.get("cardData") or {}
+                title = card.get("title") or sp_id
+                desc = card.get("short_description") or f"Hugging Face Space ({kw}): {sp_id}"
+                if is_noisy_item(title, desc):
+                    continue
+                seen_ids.add(sp_id)
+                items.append({
+                    "topic_hint": "AI",
+                    "region": "Quốc tế",
+                    "source": "Hugging Face Spaces",
+                    "title": title,
+                    "url": f"https://huggingface.co/spaces/{sp_id}",
+                    "homepage": f"https://huggingface.co/spaces/{sp_id}",
+                    "stars": sp.get("likes"),
+                    "summary": f"Likes: {sp.get('likes', 0)} | SDK: {sp.get('sdk', 'Gradio/Streamlit')} | Mô tả: {desc}",
+                })
+        except Exception as e:
+            print(f"[WARN] Hugging Face Spaces lỗi ({kw}): {e}")
+    return items
+
+
 def fetch_arxiv_papers() -> list[dict]:
-    """Lấy bài báo mới từ arXiv cs.CV và cs.GR."""
+    """Lấy bài báo từ arXiv cs.CV và cs.GR nhưng lọc chặt theo hướng thực dụng (AEC/Nội thất/CAD & có code/demo/sản phẩm)."""
     feeds = [
         "https://rss.arxiv.org/rss/cs.CV",
         "https://rss.arxiv.org/rss/cs.GR",
     ]
-    keywords = [
-        "architecture", "interior", "floorplan", "floor plan", "room",
-        "building", "bim", "ifc", "cad", "3d scene", "furniture",
-        "lighting", "render", "gaussian splatting", "mesh", "point cloud",
-    ]
+    aec_keywords = (
+        "architectural", "architecture", "interior", "floorplan", "floor plan",
+        "room layout", "building design", "bim", "ifc", "cad", "furniture",
+        "construction", "archviz", "urban design",
+    )
     items = []
     for url in feeds:
         try:
             feed = feedparser.parse(url)
             for entry in feed.entries[:45]:
+                title = entry.title.replace("\n", " ").strip()
                 raw_summary = strip_html_tags(entry.summary.replace("\n", " "))
                 raw_summary = re.sub(r"^arXiv:\S+\s+Announce Type:\s+\S+\s+Abstract:\s*", "", raw_summary)
-                text = f"{entry.title} {raw_summary}".lower()
-                if any(kw in text for kw in keywords):
+                text = f"{title} {raw_summary}"
+                if is_noisy_item(title, raw_summary):
+                    continue
+                if any(kw in text.lower() for kw in aec_keywords) and has_practical_product_or_code(text):
                     items.append({
                         "topic_hint": "AI",
                         "region": "Quốc tế",
                         "source": "arXiv",
-                        "title": entry.title.replace("\n", " ").strip(),
+                        "title": title,
                         "url": entry.link,
                         "summary": raw_summary[:1500],
                     })
@@ -348,7 +430,11 @@ def fetch_arxiv_papers() -> list[dict]:
 
 
 def fetch_huggingface_papers() -> list[dict]:
-    """Lấy danh sách Daily Papers từ Hugging Face kèm ảnh thumbnail."""
+    """Lấy Daily Papers từ Hugging Face có liên quan Kiến trúc/Nội thất/CAD/Xây dựng và có mã nguồn/demo/sản phẩm."""
+    aec_keywords = (
+        "architectural", "architecture", "interior", "floorplan", "floor plan",
+        "room", "building", "bim", "ifc", "cad", "furniture", "construction", "archviz",
+    )
     items = []
     try:
         resp = requests.get(
@@ -360,15 +446,21 @@ def fetch_huggingface_papers() -> list[dict]:
         for entry in resp.json()[:25]:
             paper = entry.get("paper", {})
             paper_id = paper.get("id", "")
-            items.append({
-                "topic_hint": "AI",
-                "region": "Quốc tế",
-                "source": "Hugging Face",
-                "title": paper.get("title") or entry.get("title") or "",
-                "url": f"https://huggingface.co/papers/{paper_id}" if paper_id else "",
-                "thumbnail": entry.get("thumbnail") or "",
-                "summary": (paper.get("summary") or entry.get("summary") or "").replace("\n", " ").strip()[:1500],
-            })
+            title = paper.get("title") or entry.get("title") or ""
+            summary = (paper.get("summary") or entry.get("summary") or "").replace("\n", " ").strip()[:1500]
+            text = f"{title} {summary}"
+            if is_noisy_item(title, summary):
+                continue
+            if any(kw in text.lower() for kw in aec_keywords) and has_practical_product_or_code(text):
+                items.append({
+                    "topic_hint": "AI",
+                    "region": "Quốc tế",
+                    "source": "Hugging Face",
+                    "title": title,
+                    "url": f"https://huggingface.co/papers/{paper_id}" if paper_id else "",
+                    "thumbnail": entry.get("thumbnail") or "",
+                    "summary": summary,
+                })
     except Exception as e:
         print(f"[WARN] Hugging Face lỗi: {e}")
     return items
@@ -398,6 +490,8 @@ def fetch_aec_magazines() -> list[dict]:
                 raw_summary = strip_html_tags(
                     getattr(entry, "summary", "") or getattr(entry, "description", "")
                 )
+                if is_noisy_item(title, raw_summary):
+                    continue
                 text_low = f"{title} {raw_summary}".lower()
 
                 is_ai = any(k in text_low for k in AI_KEYWORDS)
@@ -423,11 +517,72 @@ def fetch_aec_magazines() -> list[dict]:
 
 
 def fetch_google_news_aec() -> list[dict]:
-    """Lấy tin tức nổi bật trong 30 ngày qua trên Google News RSS cho AI & Công nghệ BIM (Việt Nam và Quốc tế)."""
+    """Lấy tin tức nổi bật trong 30 ngày qua trên Google News RSS cho Xu hướng AI/Công nghệ Kiến trúc-Nội thất & BIM."""
     queries = [
-        ("BIM", "Việt Nam", '("BIM" OR "Mô hình thông tin công trình" OR "chuyển đổi số xây dựng" OR "Revit" OR "IFC") when:30d', "vi", "VN", "VN:vi"),
-        ("AI", "Việt Nam", '("AI kiến trúc" OR "AI nội thất" OR "trí tuệ nhân tạo" (kiến trúc OR xây dựng)) when:30d', "vi", "VN", "VN:vi"),
-        ("BIM", "Quốc tế", '("BIM" OR "openBIM" OR "Digital Twin" OR "Autodesk" OR "IFC") construction technology when:30d', "en-US", "US", "US:en"),
+        (
+            "BIM",
+            "Việt Nam",
+            '("Mô hình thông tin công trình" OR "chuyển đổi số xây dựng" OR "Revit" OR "openBIM" OR ("BIM" (xây dựng OR thiết kế OR "Bộ Xây dựng" OR "hạ tầng" OR "kỹ sư"))) -"BIM Group" -"BIM Land" -"Park Hyatt" -"IRONMAN" -"IFC Hanoi" -"PGBank" when:30d',
+            "vi",
+            "VN",
+            "VN:vi",
+        ),
+        (
+            "AI",
+            "Việt Nam",
+            '(("công nghệ thi công" OR "vật liệu mới" OR "xu hướng thiết kế") ("nội thất" OR "kiến trúc" OR "xây dựng")) when:30d',
+            "vi",
+            "VN",
+            "VN:vi",
+        ),
+        (
+            "AI",
+            "Việt Nam",
+            '(("ứng dụng AI" OR "trí tuệ nhân tạo" OR "công nghệ mới") ("thiết kế nội thất" OR "kiến trúc" OR "nhà thầu" OR "thi công" OR "diễn họa")) when:30d',
+            "vi",
+            "VN",
+            "VN:vi",
+        ),
+        (
+            "AI",
+            "Việt Nam",
+            '("ánh sáng nội thất" OR "gỗ công nghiệp" OR "CNC nội thất" OR "smart home" OR "nhà thông minh" OR "giải pháp âm học" OR "tiêu âm" OR "vật liệu xanh" OR "nhà thầu fit-out" OR "thi công fit-out") when:30d',
+            "vi",
+            "VN",
+            "VN:vi",
+        ),
+        (
+            "AI",
+            "Quốc tế",
+            '("interior design" OR "architecture" OR "fit-out" OR "construction") ("AI tool" OR "AI workflow" OR "using AI" OR "material innovation" OR "construction technology") when:30d',
+            "en-US",
+            "US",
+            "US:en",
+        ),
+        (
+            "AI",
+            "Quốc tế",
+            '("interior lighting" OR "acoustic design" OR "CNC woodworking" OR "millwork" OR "smart home" OR "green building materials" OR "fit-out contractor") (innovation OR technology OR trend OR AI) when:30d',
+            "en-US",
+            "US",
+            "US:en",
+        ),
+        (
+            "AI",
+            "Quốc tế",
+            '("architecture firm" OR "interior designer" OR "general contractor") ("AI" OR "automation" OR "prefab" OR "3D printing" OR "robotics") when:30d',
+            "en-US",
+            "US",
+            "US:en",
+        ),
+        (
+            "BIM",
+            "Quốc tế",
+            '("BIM" OR "openBIM" OR "Digital Twin" OR "Autodesk" OR "IFC") "construction technology" when:30d',
+            "en-US",
+            "US",
+            "US:en",
+        ),
     ]
     items = []
     for topic_hint, region, q, hl, gl, ceid in queries:
@@ -446,6 +601,8 @@ def fetch_google_news_aec() -> list[dict]:
                 else:
                     clean_title = raw_title
                 raw_summary = strip_html_tags(getattr(entry, "summary", "") or clean_title)
+                if is_noisy_item(clean_title, raw_summary):
+                    continue
                 items.append({
                     "topic_hint": topic_hint,
                     "region": region,
@@ -471,7 +628,7 @@ def curate_tab_with_gemini(tab_name: str, raw_items: list[dict], max_items: int 
     client = genai.Client(api_key=api_key)
 
     indexed_input = []
-    for idx, it in enumerate(raw_items[:45]):
+    for idx, it in enumerate(raw_items[:35]):
         indexed_input.append({
             "id": idx,
             "region": it.get("region", "Quốc tế"),
@@ -484,42 +641,52 @@ def curate_tab_with_gemini(tab_name: str, raw_items: list[dict], max_items: int 
 
     if tab_name == "AI":
         role_desc = (
-            "Lọc tối đa {max_items} công cụ, nghiên cứu AI hoặc bài báo công nghệ ĐỘT PHÁ NHẤT phục vụ Kiến trúc, "
-            "Nội thất, Diễn họa Render, Thiết kế tạo sinh (Generative Design), Tái tạo 3D / Point Cloud / Gaussian Splatting."
+            "Lọc tối đa {max_items} tin tức, case study, công cụ hoặc repo ĐÁNG CHÚ Ý NHẤT cho mục "
+            "'Xu hướng AI - Công Nghệ - Ứng Dụng Kiến trúc, Nội thất'. "
+            "TẬP TRUNG VÀO TÍNH THỰC TIỄN & ÁP DỤNG NGAY: "
+            "(1) Công nghệ thi công nội thất/fit-out mới, vật liệu xanh/vật liệu mới, gỗ công nghiệp/CNC, giải pháp chiếu sáng & âm học, smart home, xu hướng thiết kế kiến trúc & nội thất mới; "
+            "(2) Ứng dụng AI thực tế trong thiết kế, diễn họa, thi công của các nhà thầu và đơn vị thiết kế; "
+            "(3) Ứng dụng, plugin (Revit, SketchUp, Blender, Rhino, AutoCAD, ComfyUI), repo GitHub hoặc AI skill/MCP dùng được ngay. "
+            "Ưu tiên cân bằng giữa tin xu hướng/ứng dụng thực tế (Việt Nam & Quốc tế) và công cụ/repo hữu ích. "
+            "LOẠI BỎ TUYỆT ĐỐI: bài báo nghiên cứu học thuật thuần túy, benchmark/toán học AI, y tế, mô phỏng vật lý hàn lâm, "
+            "và repo về 'kiến trúc phần mềm' (software architecture, microservices, IT system)."
         ).format(max_items=max_items)
         cat_choices = "BIM_CAD | Render_NoiThat | KienTruc_Concept | 3D_PointCloud | ComfyUI_Workflow"
     else:
         role_desc = (
-            "Lọc tối đa {max_items} bài báo, chính sách, công nghệ hoặc công cụ ĐÁNG CHÚ Ý NHẤT về BIM, openBIM/IFC, "
+            "Lọc tối đa {max_items} bài báo, chính sách, repo, plugin hoặc công cụ ĐÁNG CHÚ Ý NHẤT về BIM, openBIM/IFC, "
             "Revit/CAD, CDE, Digital Twin, Scan-to-BIM, Chuyển đổi số ngành xây dựng tại VIỆT NAM và THẾ GIỚI. "
-            "Ưu tiên cân bằng cả tin tức Việt Nam (nếu có trong dữ liệu) lẫn tin công nghệ BIM quốc tế."
+            "Ưu tiên cân bằng cả tin tức Việt Nam (nếu có trong dữ liệu) lẫn công cụ/tin công nghệ BIM quốc tế. "
+            "LOẠI BỎ TUYỆT ĐỐI tin bất động sản nghỉ dưỡng, giải chạy bộ, ngân hàng hoặc tài chính trùng tên BIM/IFC (như BIM Group, BIM Land, IFC Hanoi, PGBank)."
         ).format(max_items=max_items)
         cat_choices = "BIM_CAD | BIM_ChuyenDoiSo | ConTech_DigitalTwin | 3D_PointCloud"
 
     prompt = f"""
 Bạn là BIM Manager & Chuyên gia Công nghệ Xây dựng (AEC).
-Hôm nay là ngày {TODAY_STR}. Dưới đây là danh sách các nguồn thu thập từ GitHub, arXiv, Hugging Face, Tạp chí AEC quốc tế và Báo chí Việt Nam:
+Hôm nay là ngày {TODAY_STR}. Dưới đây là danh sách các nguồn thu thập từ GitHub, Hugging Face Spaces, Tạp chí Kiến trúc/AEC quốc tế và Báo chí Việt Nam:
 
 {json.dumps(indexed_input, ensure_ascii=False)}
 
 NHIỆM VỤ CHO TAB "{tab_name}":
 1. {role_desc}
 2. Loại bỏ hoàn toàn tin không liên quan đến Kiến trúc, Nội thất, BIM hoặc Công nghệ Xây dựng.
-3. Viết bản phân tích tiếng Việt THẬT RÕ RÀNG, CỤ THỂ, DỄ HIỂU cho Kiến trúc sư & Kỹ sư BIM (giữ nguyên các thuật ngữ chuyên ngành như BIM, openBIM, IFC, Revit, CDE, Digital Twin, PBR, Point Cloud, 3D Gaussian Splatting, ComfyUI...).
-4. Trả về một mảng JSON (JSON Array) gồm các object theo đúng cấu trúc sau:
+3. QUY TẮC TRUNG THỰC TUYỆT ĐỐI: Chỉ phân tích đúng nội dung của mục có "id" tương ứng trong danh sách trên. KHÔNG ĐƯỢC tự bịa, trộn lẫn hoặc gán tên công cụ/repo khác vào một "id" không liên quan. Bắt buộc điền đúng "matched_title" bằng đúng giá trị "title" gốc của mục có "id" đó.
+4. Viết bản phân tích tiếng Việt THẬT RÕ RÀNG, CỤ THỂ, THỰC TẾ cho Kiến trúc sư, Nhà thiết kế nội thất & Kỹ sư xây dựng/BIM (nêu rõ dùng được vào việc gì, cài đặt/sử dụng ra sao).
+5. Trả về một mảng JSON (JSON Array) gồm các object theo đúng cấu trúc sau:
 [
   {{
     "id": 0,
-    "title": "Tiêu đề tiếng Việt ngắn gọn, súc tích, nêu bật giá trị chính",
+    "matched_title": "Chép chính xác trường title gốc của id này để đối chiếu",
+    "title": "Tiêu đề tiếng Việt ngắn gọn, súc tích, nêu bật giá trị ứng dụng thực tế",
     "category": "Chọn 1 trong: {cat_choices}",
     "score": 8,
-    "what_it_does": "3 đến 4 câu mô tả chi tiết, rõ ràng: nội dung/công nghệ này là gì, giải quyết bài toán nào, cơ chế hoặc điểm mới cốt lõi ra sao.",
+    "what_it_does": "3 đến 4 câu mô tả chi tiết, rõ ràng: công cụ/nội dung này làm gì, giải quyết bài toán thực tế nào trong kiến trúc/nội thất/xây dựng.",
     "key_features": [
-      "Điểm nổi bật hoặc thông tin quan trọng thứ 1 (cụ thể, 1 dòng)",
+      "Điểm nổi bật hoặc tính năng thực tế thứ 1 (cụ thể, 1 dòng)",
       "Điểm nổi bật thứ 2",
       "Điểm nổi bật thứ 3"
     ],
-    "practical_use": "2 câu hướng dẫn ứng dụng hoặc góc nhìn thực tế cho Kiến trúc sư, Kỹ sư BIM, Nhà thầu hoặc Chủ đầu tư.",
+    "practical_use": "2 câu hướng dẫn cách áp dụng trực tiếp vào công việc cho Kiến trúc sư, Thiết kế nội thất, Kỹ sư BIM hoặc Nhà thầu.",
     "difficulty": "Chọn 1 trong: Tin tức / Xu hướng | Dùng ngay | Cài Plugin | Cần ComfyUI/Python"
   }}
 ]
@@ -557,6 +724,13 @@ Nếu không có mục nào đạt yêu cầu, trả về mảng rỗng [].
         if not isinstance(idx, int) or idx < 0 or idx >= len(indexed_input):
             continue
         raw = raw_items[idx]
+        matched_title = (entry.get("matched_title") or "").strip()
+        if matched_title:
+            orig_key = normalize_title_key(raw["title"])
+            match_key = normalize_title_key(matched_title)
+            if orig_key and match_key and orig_key != match_key and orig_key not in match_key and match_key not in orig_key:
+                print(f"[WARN] Bỏ qua mục lệch ID ({idx}): '{matched_title}' != '{raw['title']}'")
+                continue
         image_url = raw.get("image_url", "")
         demo_url = raw.get("homepage", "")
 
@@ -612,8 +786,7 @@ def main():
 
     all_raw = (
         fetch_github_repos()
-        + fetch_arxiv_papers()
-        + fetch_huggingface_papers()
+        + fetch_huggingface_spaces()
         + fetch_aec_magazines()
         + fetch_google_news_aec()
     )
@@ -650,6 +823,12 @@ def main():
 
     ai_candidates = [it for it in unique_new_items if it.get("topic_hint") == "AI"]
     bim_candidates = [it for it in unique_new_items if it.get("topic_hint") == "BIM"]
+
+    # Cân bằng nguồn cho Tab AI: trộn đều Tin xu hướng/Ứng dụng (VN & Quốc tế) + Công cụ/Repo/Spaces để không bị 1 nguồn chiếm hết 35 slot
+    ai_vn_news = [it for it in ai_candidates if it.get("region") == "Việt Nam"]
+    ai_intl_news = [it for it in ai_candidates if it.get("region") != "Việt Nam" and it.get("source") not in ("GitHub", "Hugging Face Spaces")]
+    ai_tools = [it for it in ai_candidates if it.get("source") in ("GitHub", "Hugging Face Spaces")]
+    ai_candidates = ai_vn_news[:10] + ai_intl_news[:15] + ai_tools[:15] + ai_vn_news[10:] + ai_intl_news[15:] + ai_tools[15:]
 
     # Ưu tiên đưa bài Việt Nam lên đầu danh sách ứng viên BIM để đảm bảo cân bằng VN + Quốc tế
     bim_candidates.sort(key=lambda x: 0 if x.get("region") == "Việt Nam" else 1)
