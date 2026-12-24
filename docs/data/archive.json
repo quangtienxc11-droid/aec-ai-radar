@@ -1,6 +1,138 @@
 [
   {
     "radar_tab": "AI",
+    "region": "Quốc tế",
+    "title": "Trách nhiệm pháp lý và đạo đức nghề nghiệp khi ứng dụng thiết kế tạo sinh bằng AI",
+    "original_name": "When Algorithms Fail, Who Answers for the Building?",
+    "category": "KienTruc_Concept",
+    "score": 9,
+    "what_it_does": "Bài viết phân tích chuyên sâu về vấn đề pháp lý, trách nhiệm nghề nghiệp và rủi ro khi các mô hình AI tự động tạo ra phương án thiết kế kiến trúc dẫn đến lỗi kết cấu hoặc mất an toàn công trình. Nội dung nhấn mạnh tầm quan trọng của việc kiểm soát nhân sự (human oversight) trong quy trình thiết kế số hóa hiện đại.",
+    "key_features": [
+      "Làm rõ rủi ro pháp lý và trách nhiệm khi AI tạo ra lỗi thiết kế thực tế",
+      "Định hướng giải pháp kết hợp giữa thuật toán tối ưu hóa và sự kiểm duyệt chuyên môn",
+      "Thúc đẩy khung đạo đức nghề nghiệp cho KTS khi ứng dụng công nghệ tự động hóa"
+    ],
+    "practical_use": "Kiến trúc sư trưởng và chủ trì văn phòng thiết kế cần xây dựng quy trình kiểm soát chặt chẽ các kết quả do thuật toán/AI tạo ra trước khi đưa vào hồ sơ kỹ thuật thi công.",
+    "difficulty": "Tin tức / Xu hướng",
+    "source": "Parametric Architecture",
+    "url": "https://parametric-architecture.com/algorithms-ai-architectural-liability/",
+    "demo_url": "",
+    "image_url": "https://parametric-architecture.com/wp-content/uploads/2026/12/when-algorithms-fail-who-answers-for-the-building08.webp",
+    "stars": null,
+    "date": "2026-12-25"
+  },
+  {
+    "radar_tab": "AI",
+    "region": "Quốc tế",
+    "title": "Ứng dụng vật liệu vôi truyền thống trong kiến trúc xanh và bền vững hiện đại",
+    "original_name": "Why Architects Keep Returning to Lime",
+    "category": "KienTruc_Concept",
+    "score": 8,
+    "what_it_does": "Bài viết tổng hợp và phân tích lý do vì sao vật liệu vôi truyền thống (lime mortar, vữa trát) tiếp tục được các kiến trúc sư trên thế giới tin dùng trong các dự án hiện đại nhờ tính linh hoạt, khả năng chống thấm, độ bền cao và tính thân thiện với môi trường.",
+    "key_features": [
+      "Phân tích ưu điểm kỹ thuật của vôi trong cấu kiện xây dựng và trát tường",
+      "Khả năng thích ứng cao, chống thấm tốt và tương thích với công trình cải tạo di sản",
+      "Đóng góp vào xu hướng vật liệu xanh, giảm phát thải carbon trong ngành xây dựng"
+    ],
+    "practical_use": "Kiến trúc sư và kỹ sư vật liệu có thể cân nhắc ứng dụng các giải pháp vôi sinh học vào các hạng mục trát, hoàn thiện mặt tiền hoặc công trình xanh đòi hỏi độ bền vững cao.",
+    "difficulty": "Tin tức / Xu hướng",
+    "source": "ArchDaily",
+    "url": "https://www.archdaily.com/1017261/why-architects-keep-returning-to-lime",
+    "demo_url": "",
+    "image_url": "https://images.adsttc.com/media/images/6659/c69f/f2be/df02/4f71/700f/newsletter/que-aporta-el-uso-de-la-cal-en-la-arquitectura_24.jpg?1717159594",
+    "stars": null,
+    "date": "2026-12-25"
+  },
+  {
+    "radar_tab": "AI",
+    "region": "Quốc tế",
+    "title": "Case Study: Thiết kế nhà câu lạc bộ chèo thuyền tuần hoàn sử dụng vật liệu tái chế",
+    "original_name": "Delft Student Rowing Association Laga | Circular clubhouse / de Architekten Cie",
+    "category": "KienTruc_Concept",
+    "score": 8,
+    "what_it_does": "Khám phá dự án nhà câu lạc bộ Laga tại Hà Lan do de Architekten Cie thiết kế, nổi bật với việc tích hợp triết lý kinh tế tuần hoàn, sử dụng cấu trúc gỗ lộ thiên kết hợp vật liệu tái chế để tạo ra một không gian công cộng bền vững, truyền cảm hứng.",
+    "key_features": [
+      "Ứng dụng triết lý kinh tế tuần hoàn và vật liệu tái chế trực tiếp vào thiết kế kiến trúc",
+      "Kết cấu khung gỗ (mass timber) lộ thiên mang lại thẩm mỹ cao và giảm carbon hàm chứa",
+      "Tối ưu hóa không gian chức năng cho công trình ven nước"
+    ],
+    "practical_use": "KTS thiết kế công trình công cộng và dân dụng có thể học hỏi cách tổ chức mặt bằng và chọn lựa vật liệu tái chế để áp dụng vào các dự án hướng tới chứng nhận xanh.",
+    "difficulty": "Tin tức / Xu hướng",
+    "source": "ArchDaily",
+    "url": "https://www.archdaily.com/1190394/delft-student-rowing-association-laga-circular-clubhouse-de-architekten-cie",
+    "demo_url": "",
+    "image_url": "https://images.adsttc.com/media/images/6b22/b5af/6815/5500/01df/fcea/newsletter/__de_Architekten_Cie_Laga_Fotograaf_Ernst_van_Raaphorst_2026_03.jpg?1797436897",
+    "stars": null,
+    "date": "2026-12-25"
+  },
+  {
+    "radar_tab": "AI",
+    "region": "Quốc tế",
+    "title": "RoomGPT: Công cụ AI tạo mẫu thiết kế nội thất không gian phòng từ ảnh chụp",
+    "original_name": "RamAnanth1/roomGPT",
+    "category": "Render_NoiThat",
+    "score": 8,
+    "what_it_does": "Ứng dụng Hugging Face Space cho phép người dùng tải lên hình ảnh hiện trạng của một căn phòng trống hoặc cũ, sau đó sử dụng công nghệ AI để tái tạo và tạo ra các phương án thiết kế nội thất mới với nhiều phong cách khác nhau một cách nhanh chóng.",
+    "key_features": [
+      "Biến ảnh chụp hiện trạng căn phòng thành bản vẽ phối cảnh nội thất hoàn thiện bằng AI",
+      "Hỗ trợ đa dạng phong cách thiết kế nội thất để khách hàng dễ dàng lựa chọn concept",
+      "Giao diện web trực quan, chạy trực tiếp trên nền tảng Gradio không cần cài đặt phức tạp"
+    ],
+    "practical_use": "Nhà thiết kế nội thất có thể sử dụng công cụ này trong giai đoạn làm việc sơ bộ với khách hàng để nhanh chóng phác thảo ý tưởng bố cục và phong cách trực quan ngay trong buổi họp.",
+    "difficulty": "Dùng ngay",
+    "source": "Hugging Face Spaces",
+    "url": "https://huggingface.co/spaces/RamAnanth1/roomGPT",
+    "demo_url": "",
+    "image_url": "https://cdn-thumbnails.huggingface.co/social-thumbnails/spaces/RamAnanth1/roomGPT.png",
+    "stars": 11,
+    "date": "2026-12-25"
+  },
+  {
+    "radar_tab": "BIM",
+    "region": "Việt Nam",
+    "title": "Hạ tầng dữ liệu liên thông ngành Xây dựng và Chuyển đổi số",
+    "original_name": "Từ hàng không đến hạ tầng dữ liệu liên thông ngành Xây dựng",
+    "category": "BIM_ChuyenDoiSo",
+    "score": 8,
+    "what_it_does": "Bài viết bàn về việc ứng dụng hạ tầng dữ liệu liên thông, học tập từ mô hình ngành hàng không, nhằm phá vỡ các silo dữ liệu trong ngành Xây dựng. Giải pháp này tập trung kết nối thông tin giữa các chủ đầu tư, tư vấn thiết kế và nhà thầu thông qua môi trường CDE tập trung. Mục tiêu tối thượng là đảm bảo tính nhất quán của mô hình BIM và luồng thông tin xuyên suốt vòng đời dự án.",
+    "key_features": [
+      "Xây dựng khung dữ liệu liên thông chuẩn hóa cho toàn ngành Xây dựng",
+      "Hỗ trợ kết nối luồng dữ liệu BIM giữa các bên liên quan trên nền tảng CDE",
+      "Giảm thiểu sai sót thông tin và độ trễ trong việc phê duyệt thiết kế"
+    ],
+    "practical_use": "Giúp các nhà quản lý BIM và chủ đầu tư hoạch định chiến lược quản lý dữ liệu dự án lớn, đảm bảo tính tương thích và minh bạch từ giai đoạn thiết kế đến vận hành.",
+    "difficulty": "Tin tức / Xu hướng",
+    "source": "nguoixaydung.com.vn",
+    "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPdDNrMGdnV2lFTU4xSjd5ajBjN2NIUWNjdmNnNzlsU2I0dWN3NDNMdUx0TFJvOXRRd2UxaHB2V0RHWUJneENCbC1zYXp3dnptek5ZUDA0azBQajZXR1QzWmdkRWhFSmQ2RDhrTXNscElLT2lJWmZJVHhDRVVxSF9MdFc2dkc5ZVV3cXhhelg2VFZNaTZiZ2FUX2dvZElDZ2c?oc=5",
+    "demo_url": "",
+    "image_url": "",
+    "stars": null,
+    "date": "2026-12-25"
+  },
+  {
+    "radar_tab": "BIM",
+    "region": "Quốc tế",
+    "title": "Công nghệ xây dựng và độ chính xác trong sản xuất cấu kiện",
+    "original_name": "For Korean Construction Tech, Global Manufacturing Requires Local Precision",
+    "category": "ConTech_DigitalTwin",
+    "score": 7,
+    "what_it_does": "Phân tích xu hướng phát triển công nghệ xây dựng (ConTech) tại Hàn Quốc, nhấn mạnh tầm quan trọng của độ chính xác cục bộ trong sản xuất cấu kiện tiền chế toàn cầu. Nội dung làm rõ cách thức tích hợp công nghệ tự động hóa và quản lý chất lượng dựa trên dữ liệu số vào chuỗi cung ứng xây dựng. Điều này giúp tối ưu hóa việc lắp dựng các cấu kiện phức tạp tại công trường.",
+    "key_features": [
+      "Ứng dụng công nghệ chế tạo chính xác cao cho cấu kiện xây dựng",
+      "Tối ưu hóa quy trình tiền chế (Prefabrication) gắn liền với mô hình BIM",
+      "Nâng cao độ chính xác khi lắp ráp cấu kiện tại các dự án quốc tế"
+    ],
+    "practical_use": "Hỗ trợ kỹ sư thi công và nhà thầu prefab áp dụng các tiêu chuẩn đo lường, kiểm soát chất lượng cấu kiện xuất xưởng khớp tuyệt đối với mô hình BIM phối hợp.",
+    "difficulty": "Tin tức / Xu hướng",
+    "source": "KoreaTechDesk",
+    "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQUVJOb0hycEVTRlpla2FDYU1IQ0ZCWmpUeVJadjhWcFFpWGtzQ2F3X19YcmxtT29BVEhCd0tvZEhqYjg2XzJzakRFSjVtRHlqTjdVN1JkMjJYUlhnR2V2Qmt0eVBPYWotaXphbzhJS29rOHQ2bWpGWE5xMElZSE9wQVln?oc=5",
+    "demo_url": "",
+    "image_url": "",
+    "stars": null,
+    "date": "2026-12-25"
+  },
+  {
+    "radar_tab": "AI",
     "region": "Việt Nam",
     "title": "Triển lãm Design with Nature Now: Tư duy thiết kế cảnh quan sinh thái",
     "original_name": "Triển lãm quốc tế “Design with Nature Now”: Gợi mở tư duy thiết kế hài hòa với tự nhiên",
