@@ -1,6 +1,116 @@
 [
   {
     "radar_tab": "AI",
+    "region": "Việt Nam",
+    "title": "Poliform Hanoi: Giải pháp thiết kế nội thất đồng bộ cao cấp và xu hướng vật liệu",
+    "original_name": "Poliform: Khi di sản chế tác vùng Brianza hiện diện trọn vẹn giữa lòng Hà Nội",
+    "category": "Render_NoiThat",
+    "score": 8,
+    "what_it_does": "Bài viết giới thiệu showroom Poliform tại Hà Nội, phản ánh xu hướng thiết kế nội thất đồng bộ cao cấp từ vùng Brianza (Ý). Công trình thể hiện sự kết hợp chặt chẽ giữa kiến trúc, vật liệu tinh xảo và công năng, mang đến giải pháp không gian sống toàn diện cho các kiến trúc sư và nhà thiết kế nội thất khi tìm kiếm nguồn cảm hứng vật liệu cao cấp.",
+    "key_features": [
+      "Xu hướng thiết kế nội thất đồng bộ từ vật liệu đến công năng",
+      "Tiếp cận di sản chế tác đồ gỗ và nội thất cao cấp chuẩn quốc tế",
+      "Ứng dụng thực tế cho các dự án căn hộ hạng sang và biệt thự tại Việt Nam"
+    ],
+    "practical_use": "Kiến trúc sư và nhà thiết kế nội thất có thể tham khảo cách phối hợp vật liệu, màu sắc và phong cách đồng bộ từ thương hiệu này để nâng cao chất lượng thẩm mỹ cho các bản vẽ thiết kế không gian cao cấp.",
+    "difficulty": "Tin tức / Xu hướng",
+    "source": "Tạp chí Kiến trúc",
+    "url": "https://www.tapchikientruc.com.vn/chuyen-muc/poliform-khi-di-san-che-tac-vung-brianza-hien-dien-tron-ven-giua-long-ha-noi.html",
+    "demo_url": "",
+    "image_url": "https://hn.ss.bfcplatform.vn/tckt/2026/12/26A12051-3-768x512.jpg",
+    "stars": null,
+    "date": "2026-12-27"
+  },
+  {
+    "radar_tab": "AI",
+    "region": "Việt Nam",
+    "title": "Giải pháp lọc nước tinh gọn chuẩn Nhật cho thiết kế nội thất và kỹ thuật MEP",
+    "original_name": "Mitsubishi Cleansui: Nâng tầm không gian sống với bộ đôi lọc nước chuẩn Nhật",
+    "category": "KienTruc_Concept",
+    "score": 8,
+    "what_it_does": "Cung cấp giải pháp thiết kế tích hợp thiết bị lọc nước tinh gọn chuẩn Nhật (hệ thống lọc tổng MPOE và thiết bị lọc điểm) giúp giải quyết bài toán bố trí không gian kỹ thuật gọn gàng, đảm bảo thẩm mỹ cho các công trình nhà ở cao cấp mà không làm cồng kềnh khu vực bếp hay phòng kỹ thuật.",
+    "key_features": [
+      "Thiết bị lọc nước tinh gọn, tối ưu không gian lắp đặt cho kiến trúc sư nội thất",
+      "Kết hợp linh hoạt giữa hệ thống lọc tổng và lọc điểm",
+      "Giải quyết bài toán kỹ thuật cấp nước sạch mà vẫn giữ nguyên vẹn tính thẩm mỹ công trình"
+    ],
+    "practical_use": "Kỹ sư MEP và kiến trúc sư có thể đưa các thông số kỹ thuật và kích thước thiết bị này vào mô hình BIM/Revit để bố trí không gian kỹ thuật, tủ bếp một cách tối ưu và chính xác.",
+    "difficulty": "Tin tức / Xu hướng",
+    "source": "Tạp chí Kiến trúc",
+    "url": "https://www.tapchikientruc.com.vn/chuyen-muc/mitsubishi-cleansui-nang-tam-khong-gian-song-voi-bo-doi-loc-nuoc-chuan-nhat.html",
+    "demo_url": "",
+    "image_url": "https://hn.ss.bfcplatform.vn/tckt/2026/12/26A12045-3-768x577.jpg",
+    "stars": null,
+    "date": "2026-12-27"
+  },
+  {
+    "radar_tab": "AI",
+    "region": "Quốc tế",
+    "title": "Lựa chọn máy trạm phần cứng tối ưu cho quy trình làm việc AEC và BIM",
+    "original_name": "Which workstation is right for your AEC workflow?",
+    "category": "BIM_CAD",
+    "score": 9,
+    "what_it_does": "Bài viết hướng dẫn cách chọn cấu hình phần cứng máy trạm (workstation) phù hợp nhất cho từng vai trò cụ thể trong ngành AEC. Nội dung giúp tối ưu hóa hiệu suất chạy các phần mềm nặng như Revit, Navisworks, AutoCAD, phần mềm render và các công cụ AI hỗ trợ thiết kế.",
+    "key_features": [
+      "Phân tích tiêu chí phần cứng cho từng vai trò trong quy trình AEC",
+      "Tối ưu hóa hiệu năng xử lý mô hình BIM lớn và render thời gian thực",
+      "Giúp doanh nghiệp đầu tư thiết bị hiệu quả, tránh lãng phí"
+    ],
+    "practical_use": "BIM Manager và kỹ sư CNTT của văn phòng thiết kế có thể dựa vào hướng dẫn này để chuẩn hóa cấu hình phần cứng máy tính cho đội ngũ triển khai dự án BIM.",
+    "difficulty": "Tin tức / Xu hướng",
+    "source": "AEC Magazine",
+    "url": "https://aecmag.com/sponsored-content/which-workstation-is-right-for-your-aec-workflow/",
+    "demo_url": "",
+    "image_url": "https://s.w.org/images/core/emoji/17.0.2/72x72/2122.png",
+    "stars": null,
+    "date": "2026-12-27"
+  },
+  {
+    "radar_tab": "AI",
+    "region": "Quốc tế",
+    "title": "Villa Verde: Giải pháp cải tạo khối văn hóa cũ thành khu rừng thẳng đứng",
+    "original_name": "Villa Verde Turns a Former Office Block Into a Living Forest",
+    "category": "KienTruc_Concept",
+    "score": 9,
+    "what_it_does": "Phân tích dự án cải tạo tòa nhà văn phòng thập niên 1980 thành khu phức hợp căn hộ sinh thái tại Brussels bởi Stefano Boeri Architetti. Dự án giữ lại hệ khung kết cấu cũ kết hợp thêm hệ thống vỏ bọc nhẹ bên ngoài trồng hàng chục cây xanh và hàng nghìn, tạo ra một hình mẫu điển hình cho xu hướng tái chế công trình (adaptive reuse).",
+    "key_features": [
+      "Giải pháp giữ lại khung kết cấu cũ để giảm phát thải carbon",
+      "Ứng dụng mô hình rừng thẳng đứng (Vertical Forest) vào công trình hiện hữu",
+      "Thiết kế hệ thống kết cấu nhẹ bên ngoài để nâng đỡ thảm thực vật"
+    ],
+    "practical_use": "Kiến trúc sư và kỹ sư kết cấu có thể học hỏi phương pháp đánh giá kết cấu cũ, gia cường và tích hợp cây xanh vào mặt đứng trong các dự án cải tạo tòa nhà đô thị.",
+    "difficulty": "Tin tức / Xu hướng",
+    "source": "Parametric Architecture",
+    "url": "https://parametric-architecture.com/villa-verde-stefano-boeri-brussels/",
+    "demo_url": "",
+    "image_url": "https://parametric-architecture.com/wp-content/uploads/2026/12/stefano-boeri-architetti-1980s-brussels-office-building-3000-plants-vertical-forest-0.webp",
+    "stars": null,
+    "date": "2026-12-27"
+  },
+  {
+    "radar_tab": "AI",
+    "region": "Quốc tế",
+    "title": "The Green House Oslo: Mô hình tích hợp kiến trúc, cảnh quan và nhà ở cộng đồng",
+    "original_name": "The Green House: Lille Løren Park, Oslo / HRTB arkitekter",
+    "category": "KienTruc_Concept",
+    "score": 8,
+    "what_it_does": "Giới thiệu dự án The Green House tại Oslo do HRTB arkitekter thiết kế, hoàn thiện khu đô thị Lille Løren Park trên nền khu công nghiệp cũ. Công trình kết hợp căn hộ, nhà trẻ, không gian chung và cảnh quan xanh, tạo thành một điểm nhấn kiến trúc bền vững kết nối con người với thiên nhiên.",
+    "key_features": [
+      "Mô hình phát triển đô thị hỗn hợp trên nền đất công nghiệp cũ",
+      "Tích hợp không gian cộng đồng, tiện ích chung và nhà ở trong một khối tích hợp",
+      "Thiết kế kiến trúc gắn kết chặt chẽ với mảng xanh cảnh quan công viên"
+    ],
+    "practical_use": "Kiến trúc sư quy hoạch và thiết kế nhà ở có thể áp dụng tư duy tổ chức không gian công cộng, chia sẻ tiện ích cộng đồng vào các dự án khu dân cư mật độ cao.",
+    "difficulty": "Tin tức / Xu hướng",
+    "source": "ArchDaily",
+    "url": "https://www.archdaily.com/1190289/the-green-house-lille-loren-park-oslo-hrtb-arkitekter",
+    "demo_url": "",
+    "image_url": "https://images.adsttc.com/media/images/6b21/13b4/6815/5500/01df/f28c/newsletter/01_Ivan_Zivanovic.jpg?1797329864",
+    "stars": null,
+    "date": "2026-12-27"
+  },
+  {
+    "radar_tab": "AI",
     "region": "Quốc tế",
     "title": "Khóa học AI-Powered Interior Design 4.0: Ứng dụng AI thực chiến trong thiết kế nội thất",
     "original_name": "AI-Powered Interior Design 4.0",
